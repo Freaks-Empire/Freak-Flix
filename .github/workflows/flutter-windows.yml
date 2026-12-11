@@ -15,7 +15,7 @@ jobs:
       TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install unzip
         run: choco install unzip -y
@@ -53,14 +53,14 @@ jobs:
         run: tar -czf Freak-Flix-Windows.tar.gz -C build/windows/x64/runner/Release .
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-release-build
           path: Freak-Flix-Windows.tar.gz
 
       - name: Publish Release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: Freak-Flix-Windows.tar.gz
         env:
