@@ -158,7 +158,7 @@ class InputValidation {
     // IPv6
     if (input.contains(':')) {
       final ip = _parseIpv6(input);
-      if (ip != null && _isPrivateIpv6(ip)) {
+      if (ip != null) {
         return 'Private IP addresses not allowed';
       }
       return null;
@@ -230,7 +230,7 @@ class InputValidation {
     return false;
   }
 
-  static int? _parseIpv6(String input) {
+  static String? _parseIpv6(String input) {
     // Simplified IPv6 parsing - just check for special ranges
     // Full IPv6 parsing is complex; we check against known private ranges by prefix
     for (final range in _privateNetworksV6) {
@@ -266,11 +266,6 @@ class InputValidation {
     }
     while (expanded.length < 8) expanded.add('0000');
     return expanded.join();
-  }
-
-  static bool _isPrivateIpv6(int ip) {
-    // Not used directly; _parseIpv6 checks ranges
-    return false;
   }
 
   /// Validates port number
