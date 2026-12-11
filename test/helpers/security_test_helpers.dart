@@ -192,21 +192,7 @@ class SecurityTestHelpers {
   
   /// Assert that a security validation function properly blocks dangerous input
   static void expectSecurityBlocked(
-    String input, 
-    dynamic Function(String) validator, {
-    String? customMessage,
-  }) {
-    final result = validator(input);
-    expect(
-      result,
-      isNull,
-      reason: customMessage ?? 'Security validation should block: $input'
-    );
-  }
-  
-  /// Assert that a security validation function allows safe input
-  static void expectSecurityAllowed(
-    String input, 
+    String input,
     dynamic Function(String) validator, {
     String? customMessage,
   }) {
@@ -214,6 +200,20 @@ class SecurityTestHelpers {
     expect(
       result,
       isNotNull,
+      reason: customMessage ?? 'Security validation should block: $input'
+    );
+  }
+
+  /// Assert that a security validation function allows safe input
+  static void expectSecurityAllowed(
+    String input,
+    dynamic Function(String) validator, {
+    String? customMessage,
+  }) {
+    final result = validator(input);
+    expect(
+      result,
+      isNull,
       reason: customMessage ?? 'Security validation should allow: $input'
     );
   }

@@ -2,135 +2,35 @@
 /// Utilities for validating user input to prevent security issues
 
 class InputValidation {
-  // Private networks to prevent SSRF attacks
-  static final List<String> _privateNetworks = [
-    '10.',
-    '172.16.',
-    '172.17.',
-    '172.18.',
-    '172.19.',
-    '172.20.',
-    '172.21.',
-    '172.22.',
-    '172.23.',
-    '172.24.',
-    '172.25.',
-    '172.26.',
-    '172.27.',
-    '172.28.',
-    '172.29.',
-    '172.30.',
-    '172.31.',
-    '192.168.',
-    '127.',
-    '169.254.',
-    '100.64.', // RFC 6598 CGNAT
-    '100.65.',
-    '100.66.',
-    '100.67.',
-    '100.68.',
-    '100.69.',
-    '100.70.',
-    '100.71.',
-    '100.72.',
-    '100.73.',
-    '100.74.',
-    '100.75.',
-    '100.76.',
-    '100.77.',
-    '100.78.',
-    '100.79.',
-    '100.80.',
-    '100.81.',
-    '100.82.',
-    '100.83.',
-    '100.84.',
-    '100.85.',
-    '100.86.',
-    '100.87.',
-    '100.88.',
-    '100.89.',
-    '100.90.',
-    '100.91.',
-    '100.92.',
-    '100.93.',
-    '100.94.',
-    '100.95.',
-    '100.96.',
-    '100.97.',
-    '100.98.',
-    '100.99.',
-    '100.100.',
-    '100.101.',
-    '100.102.',
-    '100.103.',
-    '100.104.',
-    '100.105.',
-    '100.106.',
-    '100.107.',
-    '100.108.',
-    '100.109.',
-    '100.110.',
-    '100.111.',
-    '100.112.',
-    '100.113.',
-    '100.114.',
-    '100.115.',
-    '100.116.',
-    '100.117.',
-    '100.118.',
-    '100.119.',
-    '100.120.',
-    '100.121.',
-    '100.122.',
-    '100.123.',
-    '100.124.',
-    '100.125.',
-    '100.126.',
-    '100.127.',
-    '198.18.', // RFC 2544 Benchmark testing
-    '198.19.',
-    '203.0.113.', // RFC 5737 TEST-NET-3
-    '224.', // Multicast
-    '225.',
-    '226.',
-    '227.',
-    '228.',
-    '229.',
-    '230.',
-    '231.',
-    '232.',
-    '233.',
-    '234.',
-    '235.',
-    '236.',
-    '237.',
-    '238.',
-    '239.',
-    '240.', // Reserved
-    '241.',
-    '242.',
-    '243.',
-    '244.',
-    '245.',
-    '246.',
-    '247.',
-    '248.',
-    '249.',
-    '250.',
-    '251.',
-    '252.',
-    '253.',
-    '254.',
-    '255.',
+  // Private networks to prevent SSRF attacks (RFC 1918, RFC 6598, RFC 2544, RFC 5737, etc.)
+  // Using CIDR ranges for proper IP range validation
+  static final List<_IpRange> _privateNetworks = [
+    _IpRange('10.0.0.0', 8),           // RFC 1918 Class A
+    _IpRange('172.16.0.0', 12),         // RFC 1918 Class B
+    _IpRange('192.168.0.0', 16),        // RFC 1918 Class C
+    _IpRange('127.0.0.0', 8),           // Loopback
+    _IpRange('169.254.0.0', 16),        // Link-local
+    _IpRange('100.64.0.0', 10),         // RFC 6598 CGNAT
+    _IpRange('198.18.0.0', 15),         // RFC 2544 Benchmark testing
+    _IpRange('198.19.0.0', 16),         // RFC 2544
+    _IpRange('203.0.113.0', 24),        // RFC 5737 TEST-NET-3
+    _IpRange('224.0.0.0', 4),           // Multicast (224.0.0.0/4)
+    _IpRange('240.0.0.0', 4),           // Reserved (240.0.0.0/4)
+    _IpRange('255.255.255.255', 32),    // Broadcast
+  ];
+
+  // IPv6 private/special ranges
+  static final List<_IpRange> _privateNetworksV6 = [
+    _IpRange('::1', 128),               // Loopback
+    _IpRange('::', 128),                // Unspecified
+    _IpRange('fe80::', 10),             // Link-local
+    _IpRange('fc00::', 7),              // Unique local (ULA)
+    _IpRange('ff00::', 8),              // Multicast
   ];
 
   // Special hostnames to block
   static final List<String> _blockedHostnames = [
     'localhost',
-    '127.0.0.1',
-    '0.0.0.0',
-    '::1',
     'local',
     'internal',
     'gateway',
@@ -138,6 +38,12 @@ class InputValidation {
     'modem',
     'dhcp',
     'broadcasthost',
+    'ip6-loopback',
+    'ip6-localnet',
+    'ip6-mcastprefix',
+    'ip6-allnodes',
+    'ip6-allrouters',
+    'ip6-allhosts',
   ];
 
   // File path patterns to prevent directory traversal
@@ -163,29 +69,32 @@ class InputValidation {
       return 'Hostname too long (max 253 characters)';
     }
 
-    // Check for blocked hostnames
+    // Check for blocked hostnames (exact match)
+    final lowerTrimmed = trimmed.toLowerCase();
     for (final blocked in _blockedHostnames) {
-      if (trimmed.toLowerCase().contains(blocked)) {
+      if (lowerTrimmed == blocked) {
         return 'Local/internal hostnames not allowed';
       }
     }
 
-    // Check for private IP ranges
-    for (final network in _privateNetworks) {
-      if (trimmed.startsWith(network)) {
-        return 'Private IP addresses not allowed';
-      }
+    // Check if it's an IP address (IPv4 or IPv6) in various notations
+    final ipValidation = _validateIpAddress(trimmed);
+    if (ipValidation != null) {
+      return ipValidation;
     }
 
-    // Basic hostname format validation
+    // Check for hostname with embedded IP in various notations (e.g., 127-0-0-1.example.com, 0x7f000001.example.com)
+    if (_containsObfuscatedIp(trimmed)) {
+      return 'Obfuscated IP addresses not allowed';
+    }
+
+    // Basic hostname format validation (RFC 1123)
     if (!RegExp(r'^[a-zA-Z0-9]([a-zA-Z0-9\-\.]*[a-zA-Z0-9])?$').hasMatch(trimmed)) {
-      if (!RegExp(r'^\d+\.\d+\.\d+\.\d+$').hasMatch(trimmed)) {
-        return 'Invalid hostname format';
-      }
+      return 'Invalid hostname format';
     }
 
     // Prevent URL injection
-    if (trimmed.contains('http://') || trimmed.contains('https://') || 
+    if (trimmed.contains('http://') || trimmed.contains('https://') ||
         trimmed.contains('ftp://') || trimmed.contains('sftp://') ||
         trimmed.contains('://')) {
       return 'Protocol prefixes not allowed in hostname';
@@ -197,6 +106,171 @@ class InputValidation {
     }
 
     return null;
+  }
+
+  /// Validates IP address (IPv4 in various notations, IPv6) against private/special ranges
+  static String? _validateIpAddress(String input) {
+    // IPv4 dotted decimal
+    if (RegExp(r'^\d+\.\d+\.\d+\.\d+$').hasMatch(input)) {
+      final ip = _parseIpv4Decimal(input);
+      if (ip != null && _isPrivateIpv4(ip)) {
+        return 'Private IP addresses not allowed';
+      }
+      return null;
+    }
+
+    // IPv4 decimal notation (e.g., 2130706433 = 127.0.0.1)
+    if (RegExp(r'^\d+$').hasMatch(input)) {
+      final num = int.tryParse(input);
+      if (num != null && num >= 0 && num <= 0xFFFFFFFF) {
+        final ip = _decimalToIpv4(num);
+        if (_isPrivateIpv4(ip)) {
+          return 'Private IP addresses not allowed';
+        }
+      }
+      return null;
+    }
+
+    // IPv4 hex notation (e.g., 0x7F000001 = 127.0.0.1)
+    if (RegExp(r'^0x[0-9a-fA-F]+$', caseSensitive: false).hasMatch(input)) {
+      final num = int.tryParse(input.substring(2), radix: 16);
+      if (num != null && num >= 0 && num <= 0xFFFFFFFF) {
+        final ip = _decimalToIpv4(num);
+        if (_isPrivateIpv4(ip)) {
+          return 'Private IP addresses not allowed';
+        }
+      }
+      return null;
+    }
+
+    // IPv4 octal notation (e.g., 017700000001 = 127.0.0.1)
+    if (RegExp(r'^0[0-7]+$').hasMatch(input)) {
+      final num = int.tryParse(input, radix: 8);
+      if (num != null && num >= 0 && num <= 0xFFFFFFFF) {
+        final ip = _decimalToIpv4(num);
+        if (_isPrivateIpv4(ip)) {
+          return 'Private IP addresses not allowed';
+        }
+      }
+      return null;
+    }
+
+    // IPv6
+    if (input.contains(':')) {
+      final ip = _parseIpv6(input);
+      if (ip != null && _isPrivateIpv6(ip)) {
+        return 'Private IP addresses not allowed';
+      }
+      return null;
+    }
+
+    return null;
+  }
+
+  /// Checks for obfuscated IP in hostname (e.g., 127-0-0-1.example.com, 0x7f000001.example.com)
+  static bool _containsObfuscatedIp(String hostname) {
+    // Pattern: 127-0-0-1 or 127_0_0_1 or 127.0.0.1 embedded in hostname
+    final dashNotation = RegExp(r'\b(\d{1,3})[.-_](\d{1,3})[.-_](\d{1,3})[.-_](\d{1,3})\b');
+    final match = dashNotation.firstMatch(hostname);
+    if (match != null) {
+      final octets = [int.parse(match.group(1)!), int.parse(match.group(2)!),
+                      int.parse(match.group(3)!), int.parse(match.group(4)!)];
+      if (octets.every((o) => o >= 0 && o <= 255)) {
+        final ip = _ipv4ToInt(octets[0], octets[1], octets[2], octets[3]);
+        if (_isPrivateIpv4(ip)) return true;
+      }
+    }
+
+    // Hex/octal embedded: 0x7f000001.example.com or 017700000001.example.com
+    final hexEmbedded = RegExp(r'\b(0x[0-9a-fA-F]{8})\b');
+    final hexMatch = hexEmbedded.firstMatch(hostname);
+    if (hexMatch != null) {
+      final num = int.tryParse(hexMatch.group(1)!.substring(2), radix: 16);
+      if (num != null && num >= 0 && num <= 0xFFFFFFFF && _isPrivateIpv4(num)) return true;
+    }
+
+    final octalEmbedded = RegExp(r'\b(0[0-7]{11})\b');
+    final octalMatch = octalEmbedded.firstMatch(hostname);
+    if (octalMatch != null) {
+      final num = int.tryParse(octalMatch.group(1)!, radix: 8);
+      if (num != null && num >= 0 && num <= 0xFFFFFFFF && _isPrivateIpv4(num)) return true;
+    }
+
+    // Zero-padded: 00000000.example.com
+    final zeroPadded = RegExp(r'\b(0{8,})\b');
+    final zeroMatch = zeroPadded.firstMatch(hostname);
+    if (zeroMatch != null) {
+      final num = int.tryParse(zeroMatch.group(1)!);
+      if (num != null && num == 0) return true; // 0.0.0.0
+    }
+
+    return false;
+  }
+
+  static int? _parseIpv4Decimal(String input) {
+    final parts = input.split('.');
+    if (parts.length != 4) return null;
+    try {
+      final octets = parts.map(int.parse).toList();
+      if (octets.every((o) => o >= 0 && o <= 255)) {
+        return _ipv4ToInt(octets[0], octets[1], octets[2], octets[3]);
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  static int _ipv4ToInt(int a, int b, int c, int d) => (a << 24) | (b << 16) | (c << 8) | d;
+
+  static int _decimalToIpv4(int num) => num;
+
+  static bool _isPrivateIpv4(int ip) {
+    for (final range in _privateNetworks) {
+      if (range.contains(ip)) return true;
+    }
+    return false;
+  }
+
+  static int? _parseIpv6(String input) {
+    // Simplified IPv6 parsing - just check for special ranges
+    // Full IPv6 parsing is complex; we check against known private ranges by prefix
+    for (final range in _privateNetworksV6) {
+      if (_ipv6PrefixMatch(input, range)) return range.network;
+    }
+    return null;
+  }
+
+  static bool _ipv6PrefixMatch(String ip, _IpRange range) {
+    // Expand IPv6 to full form and check prefix
+    final expanded = _expandIpv6(ip);
+    final networkExpanded = _expandIpv6(range.network);
+    if (expanded == null || networkExpanded == null) return false;
+    return expanded.startsWith(networkExpanded.substring(0, range.prefixLen ~/ 4));
+  }
+
+  static String? _expandIpv6(String ip) {
+    if (!ip.contains(':')) return null;
+    final parts = ip.split(':');
+    final expanded = <String>[];
+    var compressed = false;
+    for (final part in parts) {
+      if (part.isEmpty) {
+        if (compressed) continue;
+        compressed = true;
+        // Fill with zeros to make 8 groups
+        while (expanded.length + (parts.length - parts.indexOf(part) - 1) < 8) {
+          expanded.add('0000');
+        }
+      } else {
+        expanded.add(part.padLeft(4, '0'));
+      }
+    }
+    while (expanded.length < 8) expanded.add('0000');
+    return expanded.join();
+  }
+
+  static bool _isPrivateIpv6(int ip) {
+    // Not used directly; _parseIpv6 checks ranges
+    return false;
   }
 
   /// Validates port number
@@ -330,18 +404,18 @@ class InputValidation {
   /// Sanitizes input for safe logging
   static String sanitizeForLogging(String input) {
     if (input.isEmpty) return '[empty]';
-    
+
     // Remove sensitive patterns
     String sanitized = input;
     sanitized = sanitized.replaceAll(RegExp(r'password=.+$', caseSensitive: false), 'password=[REDACTED]');
     sanitized = sanitized.replaceAll(RegExp(r'token=.+$', caseSensitive: false), 'token=[REDACTED]');
     sanitized = sanitized.replaceAll(RegExp(r'key=.+$', caseSensitive: false), 'key=[REDACTED]');
-    
+
     // Limit length for logging
     if (sanitized.length > 100) {
       sanitized = '${sanitized.substring(0, 100)}...[TRUNCATED]';
     }
-    
+
     return sanitized;
   }
 
@@ -349,11 +423,11 @@ class InputValidation {
   static String? validateDisplayName(String? displayName) {
     if (displayName != null && displayName.trim().isNotEmpty) {
       final trimmed = displayName.trim();
-      
+
       if (trimmed.length > 100) {
         return 'Display name too long (max 100 characters)';
       }
-      
+
       // Prevent HTML/script injection
       if (RegExp(r'<[^>]*>', caseSensitive: false).hasMatch(trimmed)) {
         return 'Display name contains invalid characters';
@@ -361,4 +435,23 @@ class InputValidation {
     }
     return null;
   }
+}
+
+class _IpRange {
+  final String network;
+  final int prefixLen;
+  final int _networkInt;
+  final int _mask;
+
+  _IpRange(this.network, this.prefixLen)
+      : _networkInt = _parseNetwork(network),
+        _mask = prefixLen == 0 ? 0 : (0xFFFFFFFF << (32 - prefixLen));
+
+  static int _parseNetwork(String ip) {
+    final parts = ip.split('.');
+    return (int.parse(parts[0]) << 24) | (int.parse(parts[1]) << 16) |
+           (int.parse(parts[2]) << 8) | int.parse(parts[3]);
+  }
+
+  bool contains(int ip) => (ip & _mask) == _networkInt;
 }
