@@ -17,6 +17,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install unzip
+        run: choco install unzip -y
+
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -29,15 +32,15 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Run tests
-        run: flutter test
-
       - name: Create .env file
         shell: bash
         run: |
           echo "GRAPH_CLIENT_ID=${{ secrets.GRAPH_CLIENT_ID }}" > .env
           echo "GRAPH_TENANT_ID=${{ secrets.GRAPH_TENANT_ID }}" >> .env
           echo "TRAKT_CLIENT_ID=${{ secrets.TRAKT_CLIENT_ID }}" >> .env
+
+      - name: Run tests
+        run: flutter test
 
       - name: Build Windows (release)
         run: >
