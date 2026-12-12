@@ -44,6 +44,44 @@ jobs:
       - name: Run tests
         run: flutter test
 
+      - name: Configure Gradle Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-mirror.gradle <<'EOF'
+          def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def CENTRAL = 'https://repo.maven.apache.org/maven2/'
+          def PORTAL = 'https://plugins.gradle.org/m2/'
+
+          def redirect = { org.gradle.api.artifacts.dsl.RepositoryHandler repos ->
+            repos.all { repo ->
+              def url = repo.url?.toString() ?: ''
+              if (url.startsWith(CENTRAL) || url.startsWith(PORTAL)) {
+                repo.url = java.net.URI.create(MIRROR)
+              }
+            }
+            repos.maven { url java.net.URI.create(CENTRAL) }
+          }
+
+          allprojects {
+            buildscript { redirect(buildscript.repositories) }
+            redirect(repositories)
+          }
+
+          gradle.settingsEvaluated { settings ->
+            redirect(settings.pluginManagement.repositories)
+          }
+          EOF
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Build APK
         run: flutter build apk --release
 
