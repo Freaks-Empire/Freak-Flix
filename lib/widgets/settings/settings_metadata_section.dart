@@ -1,14 +1,13 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../providers/settings_provider.dart';
 import '../../services/tmdb_service.dart';
 import '../settings_widgets.dart';
 
 class SettingsMetadataSection extends StatefulWidget {
-  const SettingsMetadataSection({Key? key}) : super(key: key);
+  const SettingsMetadataSection({super.key});
 
   @override
   State<SettingsMetadataSection> createState() => _SettingsMetadataSectionState();
@@ -88,7 +87,7 @@ class _SettingsMetadataSectionState extends State<SettingsMetadataSection> {
                   : Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: _getStatusColor(settings.tmdbStatus).withOpacity(0.2),
+                        color: _getStatusColor(settings.tmdbStatus).withValues(alpha: 0.2),
                         borderRadius: BorderRadius.circular(4),
                       ),
                       child: Text(

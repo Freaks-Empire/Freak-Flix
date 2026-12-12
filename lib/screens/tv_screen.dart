@@ -1,9 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/library_provider.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/media_card.dart';
-import '../widgets/pagination_controls.dart';
 
 class TvScreen extends StatefulWidget {
   const TvScreen({super.key});

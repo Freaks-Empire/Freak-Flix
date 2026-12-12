@@ -1,5 +1,6 @@
 /// lib/services/remote_storage_service.dart
 /// Unified service for managing SFTP, FTP, and WebDAV connections
+library;
 
 import 'dart:convert';
 import 'package:flutter/foundation.dart';

@@ -1,4 +1,5 @@
 /// lib/services/graph_auth_service.dart
+library;
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -154,16 +155,16 @@ class GraphAuthService {
   String get graphBaseUrl => 'https://graph.microsoft.com/v1.0';
 
   void configureFromEnv() {
-    final String? clientIdRaw = dotenv.env['GRAPH_CLIENT_ID'] ??
+    final String clientIdRaw = dotenv.env['GRAPH_CLIENT_ID'] ??
         dotenv.env['AZURE_CLIENT_ID'] ??
         const String.fromEnvironment('GRAPH_CLIENT_ID');
-    final String? tenantIdRaw = dotenv.env['GRAPH_TENANT_ID'] ??
+    final String tenantIdRaw = dotenv.env['GRAPH_TENANT_ID'] ??
         dotenv.env['AZURE_TENANT_ID'] ??
         const String.fromEnvironment('GRAPH_TENANT_ID');
 
-    final String clientId = clientIdRaw?.trim() ?? '';
-    final String tenant = (tenantIdRaw?.trim().isNotEmpty ?? false)
-        ? tenantIdRaw!.trim()
+    final String clientId = clientIdRaw.trim() ?? '';
+    final String tenant = (tenantIdRaw.trim().isNotEmpty ?? false)
+        ? tenantIdRaw.trim()
         : 'common';
 
     if (clientId.isEmpty) {

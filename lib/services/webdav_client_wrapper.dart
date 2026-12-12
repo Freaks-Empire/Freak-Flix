@@ -1,8 +1,8 @@
 /// lib/services/webdav_client_wrapper.dart
 /// WebDAV client implementation using webdav_client
+library;
 
 import 'dart:async';
-import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:webdav_client/webdav_client.dart' as webdav;
 import 'remote_storage_service.dart';

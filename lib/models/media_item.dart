@@ -1,4 +1,5 @@
 /// lib/models/media_item.dart
+library;
 import 'dart:convert';
 import 'cast_member.dart';
 
@@ -212,7 +213,7 @@ class MediaItem {
       episodes: episodes ?? this.episodes,
       isWatched: isWatched ?? this.isWatched,
       lastPositionSeconds: lastPositionSeconds ?? this.lastPositionSeconds,
-      streamUrl: streamUrl ?? this.streamUrl,
+      streamUrl: streamUrl ?? streamUrl,
       isAdult: isAdult ?? this.isAdult,
       cast: cast ?? this.cast,
       voteCount: voteCount ?? this.voteCount,

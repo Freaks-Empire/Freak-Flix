@@ -1,11 +1,12 @@
 /// lib/screens/video_player_screen_stub.dart
+library;
 // ignore_for_file: avoid_web_libraries_in_flutter
 
 import 'dart:async';
 import 'dart:html' as html;
 
 import 'dart:ui_web' as ui_web;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/media_item.dart';
 import '../services/graph_auth_service.dart';

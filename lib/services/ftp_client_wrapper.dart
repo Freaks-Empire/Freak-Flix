@@ -1,8 +1,8 @@
 /// lib/services/ftp_client_wrapper.dart
 /// FTP client implementation using ftpconnect
+library;
 
 import 'dart:async';
-import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:ftpconnect/ftpconnect.dart';
 import 'remote_storage_service.dart';

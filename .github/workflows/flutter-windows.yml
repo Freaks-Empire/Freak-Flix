@@ -15,7 +15,10 @@ jobs:
       TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Install unzip
+        run: choco install unzip -y
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -36,6 +39,9 @@ jobs:
           echo "GRAPH_TENANT_ID=${{ secrets.GRAPH_TENANT_ID }}" >> .env
           echo "TRAKT_CLIENT_ID=${{ secrets.TRAKT_CLIENT_ID }}" >> .env
 
+      - name: Run tests
+        run: flutter test
+
       - name: Build Windows (release)
         run: >
           flutter build windows --release
@@ -47,14 +53,14 @@ jobs:
         run: tar -czf Freak-Flix-Windows.tar.gz -C build/windows/x64/runner/Release .
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-release-build
           path: Freak-Flix-Windows.tar.gz
 
       - name: Publish Release
         if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v1
+        uses: softprops/action-gh-release@v3
         with:
           files: Freak-Flix-Windows.tar.gz
         env:

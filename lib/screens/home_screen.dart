@@ -1,5 +1,6 @@
 /// lib/screens/home_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:freak_flix/models/media_item.dart';
 import '../providers/library_provider.dart';
@@ -61,7 +62,7 @@ class HomeScreen extends StatelessWidget {
             pinned: true,
             floating: false,
             snap: false,
-            backgroundColor: theme.colorScheme.background,
+            backgroundColor: theme.colorScheme.surface,
             elevation: 0,
             titleSpacing: 16,
             title: Row(
@@ -177,7 +178,7 @@ class _ModeToggle extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface.withOpacity(0.3),
+        color: theme.colorScheme.surface.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Row(

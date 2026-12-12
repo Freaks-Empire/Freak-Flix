@@ -1,7 +1,8 @@
 /// lib/widgets/video_player/video_controls.dart
+library;
 import 'dart:async';
 import 'dart:ui'; // For ImageFilter
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
@@ -204,7 +205,7 @@ class _VideoControlsState extends State<VideoControls> {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [Colors.black.withOpacity(0.8), Colors.transparent],
+                            colors: [Colors.black.withValues(alpha: 0.8), Colors.transparent],
                           ),
                         ),
                       ),
@@ -218,7 +219,7 @@ class _VideoControlsState extends State<VideoControls> {
                           gradient: LinearGradient(
                             begin: Alignment.bottomCenter,
                             end: Alignment.topCenter,
-                            colors: [Colors.black.withOpacity(0.9), Colors.transparent],
+                            colors: [Colors.black.withValues(alpha: 0.9), Colors.transparent],
                           ),
                         ),
                       ),
@@ -242,7 +243,7 @@ class _VideoControlsState extends State<VideoControls> {
                          child: BackdropFilter(
                            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
                            child: Container(
-                             color: Colors.white.withOpacity(0.1),
+                             color: Colors.white.withValues(alpha: 0.1),
                              child: IconButton(
                                icon: const Icon(Icons.arrow_back, color: Colors.white),
                                onPressed: widget.onBack,
@@ -290,7 +291,7 @@ class _VideoControlsState extends State<VideoControls> {
                       child: Container(
                          padding: const EdgeInsets.all(24),
                          decoration: BoxDecoration(
-                           color: Colors.black.withOpacity(0.5),
+                           color: Colors.black.withValues(alpha: 0.5),
                            shape: BoxShape.circle,
                            border: Border.all(color: Colors.white24),
                          ),
@@ -399,7 +400,7 @@ class _VideoControlsState extends State<VideoControls> {
             activeTrackColor: Colors.redAccent,
             inactiveTrackColor: Colors.white24,
             thumbColor: Colors.redAccent,
-            overlayColor: Colors.redAccent.withOpacity(0.2),
+            overlayColor: Colors.redAccent.withValues(alpha: 0.2),
             trackShape: CustomTrackShape(), // Custom track to ensure full width
           ),
           child: Slider(

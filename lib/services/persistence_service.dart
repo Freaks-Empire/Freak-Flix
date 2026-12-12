@@ -1,4 +1,5 @@
 /// lib/services/persistence_service.dart
+library;
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
@@ -64,8 +65,7 @@ class PersistenceService {
   Future<void> saveCompressed(String filename, String content) async {
     try {
       final bytes = utf8.encode(content);
-      final compressed = GZipEncoder().encode(bytes);
-      if (compressed == null) throw Exception('Compression failed');
+      final compressed = const GZipEncoder().encode(bytes);
       
       if (kIsWeb) {
         final prefs = await SharedPreferences.getInstance();
@@ -101,7 +101,7 @@ class PersistenceService {
       
       if (bytes == null) return null;
 
-      final bytesList = bytes is List<int> ? bytes : (bytes as List).cast<int>();
+      final bytesList = bytes;
       return await compute(_decompressHelper, bytesList);
     } catch (e) {
       SecureLogger.error('Error loading compressed file', e, 'PersistenceService');
@@ -130,6 +130,6 @@ class PersistenceService {
 }
 
 String _decompressHelper(List<int> bytes) {
-  final decompressed = GZipDecoder().decodeBytes(bytes);
+  final decompressed = const GZipDecoder().decodeBytes(bytes);
   return utf8.decode(decompressed);
 }

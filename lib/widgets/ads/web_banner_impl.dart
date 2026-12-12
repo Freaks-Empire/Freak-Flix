@@ -1,11 +1,12 @@
 /// lib/widgets/ads/web_banner_impl.dart
 /// Web-specific implementation for Adsterra banner and interstitial ads.
+library;
 
 // ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 import 'dart:async';
 import 'dart:ui_web' as ui;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 // Unique IDs for ad elements
 int _adCounter = 0;
@@ -111,7 +112,7 @@ Future<void> showInterstitialAd(BuildContext context) async {
                             Icon(
                               Icons.celebration,
                               size: 64,
-                              color: Colors.amber.withOpacity(0.7),
+                              color: Colors.amber.withValues(alpha: 0.7),
                             ),
                             const SizedBox(height: 16),
                             const Text(

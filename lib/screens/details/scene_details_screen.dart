@@ -1,8 +1,9 @@
 /// lib/screens/details/scene_details_screen.dart
+library;
 import 'dart:async';
 import 'dart:ui';
 import 'package:path/path.dart' as p;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:provider/provider.dart';
@@ -13,7 +14,6 @@ import '../../providers/library_provider.dart';
 import '../../providers/playback_provider.dart';
 import '../../widgets/safe_network_image.dart';
 import '../video_player_screen.dart';
-import 'actor_details_screen.dart';
 import '../../models/cast_member.dart';
 import '../../services/metadata_service.dart'; // Import MetadataService
 import 'package:go_router/go_router.dart';
@@ -80,7 +80,7 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final baseColor = theme.scaffoldBackgroundColor;
     final textColor = theme.textTheme.bodyLarge?.color ?? Colors.white;
-    final mutedTextColor = theme.textTheme.bodyMedium?.color?.withOpacity(0.7) ?? Colors.white54;
+    final mutedTextColor = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7) ?? Colors.white54;
 
     return Scaffold(
       backgroundColor: baseColor,
@@ -106,9 +106,9 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      baseColor.withOpacity(0.2), // Light tint at top in light mode
-                      baseColor.withOpacity(0.8),
-                      baseColor.withOpacity(0.95),
+                      baseColor.withValues(alpha: 0.2), // Light tint at top in light mode
+                      baseColor.withValues(alpha: 0.8),
+                      baseColor.withValues(alpha: 0.95),
                       baseColor,
                     ],
                     stops: const [0.0, 0.4, 0.7, 1.0],
@@ -296,7 +296,7 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 20, offset: const Offset(0, 10)),
+          BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 20, offset: const Offset(0, 10)),
         ],
       ),
       clipBehavior: Clip.antiAlias,
@@ -415,7 +415,7 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
           style: theme.textTheme.bodyLarge?.copyWith(
             height: 1.6,
             fontSize: 16,
-            color: textColor.withOpacity(0.8),
+            color: textColor.withValues(alpha: 0.8),
           ),
           maxLines: 5,
           overflow: TextOverflow.ellipsis,
@@ -446,7 +446,7 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
                 foregroundColor: textColor,
-                side: BorderSide(color: mutedColor.withOpacity(0.3)),
+                side: BorderSide(color: mutedColor.withValues(alpha: 0.3)),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
@@ -471,7 +471,7 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
     List<MediaItem> results = [];
     bool isSearching = false;
     String? statusMessage;
-    Timer? _debounce;
+    Timer? debounce;
 
     await showDialog(
       context: context,
@@ -545,8 +545,8 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
                     ),
                     autofocus: true,
                     onChanged: (text) {
-                      if (_debounce?.isActive ?? false) _debounce!.cancel();
-                      _debounce = Timer(const Duration(milliseconds: 500), () {
+                      if (debounce?.isActive ?? false) debounce!.cancel();
+                      debounce = Timer(const Duration(milliseconds: 500), () {
                         performSearch(text.trim());
                       });
                     },
@@ -668,7 +668,7 @@ class _SceneDetailsScreenState extends State<SceneDetailsScreen> {
             child: Text(
               label,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.textTheme.bodyMedium?.color?.withOpacity(0.6),
+                color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -736,7 +736,7 @@ class _SimpleTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Default color logic: if passed color is null, check theme brightness in build
-    final defaultColor = Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7) ?? Colors.white70;
+    final defaultColor = Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7) ?? Colors.white70;
 
     return Text(
       text,
@@ -820,7 +820,7 @@ class _SceneCard extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                 ),
-                child: Center(child: Icon(Icons.play_circle_outline, color: Colors.white.withOpacity(0.5), size: 40)),
+                child: Center(child: Icon(Icons.play_circle_outline, color: Colors.white.withValues(alpha: 0.5), size: 40)),
               ),
             ),
             const SizedBox(height: 8),

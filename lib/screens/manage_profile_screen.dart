@@ -1,8 +1,9 @@
 /// lib/screens/manage_profile_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../providers/profile_provider.dart';
 import '../providers/library_provider.dart';
 import '../models/user_profile.dart';

@@ -1,5 +1,6 @@
 /// lib/widgets/discover_filter_sheet.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import '../models/discover_filter.dart';
 
 class DiscoverFilterSheet extends StatefulWidget {
@@ -38,7 +39,7 @@ class _DiscoverFilterSheetState extends State<DiscoverFilterSheet> {
           boxShadow: [
             BoxShadow(
               blurRadius: 24,
-              color: Colors.black.withOpacity(0.18),
+              color: Colors.black.withValues(alpha: 0.18),
               offset: const Offset(0, 12),
             ),
           ],
@@ -198,7 +199,7 @@ class _GenreDropdown extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<int?>(
-      value: value,
+      initialValue: value,
       decoration: const InputDecoration(
         border: OutlineInputBorder(),
         isDense: true,

@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -12,7 +12,7 @@ import '../widgets/search_widgets.dart';
 import '../widgets/settings_widgets.dart';
 
 class SearchScreen extends StatefulWidget {
-  const SearchScreen({Key? key}) : super(key: key);
+  const SearchScreen({super.key});
 
   @override
   State<SearchScreen> createState() => _SearchScreenState();
@@ -280,7 +280,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       children: [
                         const Icon(Icons.error_outline, color: Colors.red, size: 48),
                         const SizedBox(height: 8),
-                        Text('Failed to load trending content', style: TextStyle(color: AppColors.textSub)),
+                        const Text('Failed to load trending content', style: TextStyle(color: AppColors.textSub)),
                         const SizedBox(height: 8),
                         FilledButton(onPressed: _loadTrendingData, child: const Text('Retry')),
                       ],

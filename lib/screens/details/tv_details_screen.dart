@@ -1,20 +1,16 @@
 /// lib/screens/details/tv_details_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/media_item.dart';
-import '../../models/tmdb_item.dart';
 import '../../models/tmdb_episode.dart';
 import '../../providers/library_provider.dart';
-import '../../providers/playback_provider.dart';
 import '../../services/tmdb_service.dart';
 import '../../widgets/safe_network_image.dart';
-import '../video_player_screen.dart';
 import 'episode_details_screen.dart';
 import '../../services/metadata_service.dart';
 import '../../models/tmdb_extended_details.dart';
-import 'actor_details_screen.dart';
-import '../../models/cast_member.dart';
 import 'package:go_router/go_router.dart';
 
 class TvDetailsScreen extends StatefulWidget {
@@ -155,8 +151,8 @@ class _TvDetailsScreenState extends State<TvDetailsScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.3),
-                    Colors.black.withOpacity(0.8),
+                    Colors.black.withValues(alpha: 0.3),
+                    Colors.black.withValues(alpha: 0.8),
                     Colors.black,
                   ],
                   stops: const [0.0, 0.4, 0.8],
@@ -454,14 +450,14 @@ class _EpisodeCard extends StatelessWidget {
             ),
             
             // Gradient
-            Positioned.fill(
+            const Positioned.fill(
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [Colors.transparent, Colors.black87],
-                    stops: const [0.4, 1.0],
+                    stops: [0.4, 1.0],
                   ),
                 ),
               ),
@@ -472,7 +468,7 @@ class _EpisodeCard extends StatelessWidget {
               child: Center(
                 child: Icon(
                   isAvailable ? Icons.play_circle_outline : Icons.cancel_outlined,
-                  color: Colors.white.withOpacity(0.5), 
+                  color: Colors.white.withValues(alpha: 0.5), 
                   size: 48
                 ),
               ),
@@ -485,7 +481,7 @@ class _EpisodeCard extends StatelessWidget {
                 left: 8,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.7),
+                    color: Colors.black.withValues(alpha: 0.7),
                     shape: BoxShape.circle,
                   ),
                   child: const Padding(

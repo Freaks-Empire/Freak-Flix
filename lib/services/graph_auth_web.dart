@@ -6,15 +6,14 @@
 /// 
 /// Kept for reference only. Safe to delete if no longer needed.
 /// Last used before: Switch to Device Code Flow for web authentication
+library;
 
 // ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 // ignore: avoid_web_libraries_in_flutter
-import 'dart:js' as js;
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math';
-import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 /// Result of web OAuth popup flow.
@@ -90,7 +89,7 @@ class WebOAuthService {
     });
     
     // Open popup
-    final html.WindowBase? popup = html.window.open(
+    final html.WindowBase popup = html.window.open(
       authUrl.toString(),
       'Microsoft Login',
       'width=500,height=700,left=100,top=100',

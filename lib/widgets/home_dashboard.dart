@@ -1,5 +1,6 @@
 /// lib/widgets/home_dashboard.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/media_item.dart';
@@ -35,7 +36,7 @@ class FreakflixDashboard extends StatelessWidget {
     // Deduplicate by series (using title/tmdbId as key)
     final Map<String, MediaItem> uniqueSeries = {};
     for (final item in rawStartWatching) {
-      final key = item.tmdbId?.toString() ?? item.title ?? 'unknown';
+      final key = item.tmdbId.toString() ?? item.title ?? 'unknown';
       if (!uniqueSeries.containsKey(key)) {
         uniqueSeries[key] = item;
       }
@@ -48,7 +49,7 @@ class FreakflixDashboard extends StatelessWidget {
       ..sort((a, b) => (b.year ?? 0).compareTo(a.year ?? 0));
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.background,
+      backgroundColor: theme.colorScheme.surface,
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -167,7 +168,7 @@ class ContinueWatchingCard extends StatelessWidget {
       ? (elapsed / totalSeconds).clamp(0, 1).toDouble()
       : 0.0;
 
-    String _formatMins(int seconds) {
+    String formatMins(int seconds) {
       final minutes = (seconds / 60).round();
       return '${minutes}m';
     }
@@ -194,13 +195,13 @@ class ContinueWatchingCard extends StatelessWidget {
                     else if (item.posterUrl != null)
                       Image.network(item.posterUrl!, fit: BoxFit.cover)
                     else
-                      Container(color: theme.colorScheme.surfaceVariant),
+                      Container(color: theme.colorScheme.surfaceContainerHighest),
                     Positioned(
                       top: 8,
                       right: 8,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.5),
+                          color: Colors.black.withValues(alpha: 0.5),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: const Padding(
@@ -236,12 +237,12 @@ class ContinueWatchingCard extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(_formatMins(elapsed),
+                                Text(formatMins(elapsed),
                                     style: theme.textTheme.labelSmall?.copyWith(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w600,
                                     )),
-                                Text(remaining != null ? _formatMins(remaining) : '--',
+                                Text(remaining != null ? formatMins(remaining) : '--',
                                     style: theme.textTheme.labelSmall?.copyWith(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w600,
@@ -302,7 +303,7 @@ class PosterCard extends StatelessWidget {
                   if (item.posterUrl != null)
                     Image.network(item.posterUrl!, fit: BoxFit.cover)
                   else
-                    Container(color: theme.colorScheme.surfaceVariant),
+                    Container(color: theme.colorScheme.surfaceContainerHighest),
                   
                   // Availability Indicator
                   Positioned(
@@ -317,7 +318,7 @@ class PosterCard extends StatelessWidget {
 
                         return DecoratedBox(
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.6),
+                            color: Colors.black.withValues(alpha: 0.6),
                             shape: BoxShape.circle,
                           ),
                           child: const Padding(
@@ -333,7 +334,7 @@ class PosterCard extends StatelessWidget {
                     right: 8,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
+                        color: Colors.black.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: const Padding(
@@ -394,7 +395,7 @@ class UpcomingCard extends StatelessWidget {
                   else if (item.posterUrl != null)
                     Image.network(item.posterUrl!, fit: BoxFit.cover)
                   else
-                    Container(color: theme.colorScheme.surfaceVariant),
+                    Container(color: theme.colorScheme.surfaceContainerHighest),
                   Positioned(
                     bottom: 10,
                     left: 10,
@@ -418,7 +419,7 @@ class UpcomingCard extends StatelessWidget {
                     right: 8,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.5),
+                        color: Colors.black.withValues(alpha: 0.5),
                         borderRadius: BorderRadius.circular(18),
                       ),
                       child: const Padding(

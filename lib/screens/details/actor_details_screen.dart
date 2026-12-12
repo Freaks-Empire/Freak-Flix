@@ -1,6 +1,6 @@
 /// lib/screens/details/actor_details_screen.dart
-import 'dart:ui';
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../models/cast_member.dart';
 import 'package:go_router/go_router.dart';
@@ -40,7 +40,7 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
   List<TmdbItem> _tmdbMovies = [];
   List<TmdbItem> _tmdbShows = [];
   List<MediaItem> _localScenes = [];
-  List<MediaItem> _remoteScenes = [];
+  final List<MediaItem> _remoteScenes = [];
 
   @override
   void initState() {
@@ -318,8 +318,9 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
     final profileUrl = _tmdbPerson?.profilePath ?? _stashPerformer?.imageUrl ?? _actor.profileUrl;
     
     String? backdropUrl;
-    if (_tmdbMovies.isNotEmpty) backdropUrl = _tmdbMovies.first.backdropUrl;
-    else if (_tmdbShows.isNotEmpty) backdropUrl = _tmdbShows.first.backdropUrl;
+    if (_tmdbMovies.isNotEmpty) {
+      backdropUrl = _tmdbMovies.first.backdropUrl;
+    } else if (_tmdbShows.isNotEmpty) backdropUrl = _tmdbShows.first.backdropUrl;
     else if (_localScenes.isNotEmpty) backdropUrl = _localScenes.first.backdropUrl;
     
     final heroImage = backdropUrl ?? profileUrl;
@@ -357,8 +358,8 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.black.withOpacity(0.25),
-                          Colors.black.withOpacity(0.6),
+                          Colors.black.withValues(alpha: 0.25),
+                          Colors.black.withValues(alpha: 0.6),
                           const Color(0xFF101010),
                         ],
                         stops: const [0.0, 0.5, 1.0],
@@ -386,7 +387,7 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
                                  borderRadius: BorderRadius.circular(12),
                                  boxShadow: [
                                    BoxShadow(
-                                     color: Colors.black.withOpacity(0.45),
+                                     color: Colors.black.withValues(alpha: 0.45),
                                      blurRadius: 18,
                                      offset: const Offset(0, 10),
                                    )
@@ -561,7 +562,7 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
             decoration: BoxDecoration(
-               color: Colors.blueAccent.withOpacity(0.2),
+               color: Colors.blueAccent.withValues(alpha: 0.2),
                borderRadius: BorderRadius.circular(4),
             ),
             child: Text(
@@ -582,7 +583,7 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.06),
+        color: Colors.white.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: Colors.white12),
       ),
@@ -596,7 +597,7 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.12),
+              color: Colors.white.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(6),
             ),
             child: Text(count.toString(), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
@@ -695,8 +696,11 @@ class _ActorDetailsScreenState extends State<ActorDetailsScreen> {
       String? career;
       if (p.careerStartYear != null) {
           career = 'Active ${p.careerStartYear}';
-          if (p.careerEndYear != null) career += '–${p.careerEndYear}';
-          else career += '–';
+          if (p.careerEndYear != null) {
+            career += '–${p.careerEndYear}';
+          } else {
+            career += '–';
+          }
       }
 
       final ageStr = p.birthdate != null ? '${p.birthdate}' : '';
@@ -823,7 +827,7 @@ class _SceneCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: isLocal ? Colors.green.withOpacity(0.85) : Colors.blueAccent.withOpacity(0.85),
+                        color: isLocal ? Colors.green.withValues(alpha: 0.85) : Colors.blueAccent.withValues(alpha: 0.85),
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(

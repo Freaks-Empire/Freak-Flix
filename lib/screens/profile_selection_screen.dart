@@ -1,5 +1,6 @@
 /// lib/screens/profile_selection_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../providers/profile_provider.dart';
@@ -102,7 +103,7 @@ class _ProfileSelectionScreenState extends State<ProfileSelectionScreen> {
                   width: 120,
                   height: 120,
                   decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.5),
+                    color: Colors.black.withValues(alpha: 0.5),
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Center(child: Icon(Icons.edit, color: Colors.white, size: 32)),

@@ -1,5 +1,6 @@
 /// lib/services/sftp_client.dart
 /// SFTP client implementation using dartssh2
+library;
 
 import 'dart:async';
 import 'package:dartssh2/dartssh2.dart';

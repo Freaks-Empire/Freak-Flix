@@ -1,8 +1,9 @@
 /// lib/screens/remote_folder_picker.dart
 /// Folder browser for SFTP, FTP, and WebDAV remote storage
+library;
 
-import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../services/remote_storage_service.dart';
 import '../services/sftp_client.dart';
@@ -40,7 +41,7 @@ class _RemoteFolderPickerState extends State<RemoteFolderPicker> {
 
   // State
   String _currentPath = '/';
-  List<String> _pathStack = [];
+  final List<String> _pathStack = [];
   List<RemoteFile> _items = [];
   bool _loading = false;
   bool _connecting = true;
@@ -278,9 +279,9 @@ class _RemoteFolderPickerState extends State<RemoteFolderPicker> {
                       children: [
                         const Icon(LucideIcons.alertCircle, size: 48, color: Colors.red),
                         const SizedBox(height: 16),
-                        Text(
+                        const Text(
                           'Connection Error',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: AppColors.textMain,
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -312,7 +313,7 @@ class _RemoteFolderPickerState extends State<RemoteFolderPicker> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              Icon(LucideIcons.folderOpen, size: 48, color: AppColors.textSub.withOpacity(0.5)),
+                              Icon(LucideIcons.folderOpen, size: 48, color: AppColors.textSub.withValues(alpha: 0.5)),
                               const SizedBox(height: 16),
                               const Text(
                                 'Empty folder',
@@ -330,7 +331,7 @@ class _RemoteFolderPickerState extends State<RemoteFolderPicker> {
                         ),
       bottomNavigationBar: Container(
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: AppColors.surface,
           border: Border(top: BorderSide(color: AppColors.border)),
         ),
@@ -359,7 +360,7 @@ class _RemoteFolderPickerState extends State<RemoteFolderPicker> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
-            border: Border(bottom: BorderSide(color: AppColors.border.withOpacity(0.5))),
+            border: Border(bottom: BorderSide(color: AppColors.border.withValues(alpha: 0.5))),
           ),
           child: Row(
             children: [
@@ -367,8 +368,8 @@ class _RemoteFolderPickerState extends State<RemoteFolderPicker> {
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
                   color: item.isDirectory
-                      ? _protocolColor.withOpacity(0.1)
-                      : AppColors.textSub.withOpacity(0.1),
+                      ? _protocolColor.withValues(alpha: 0.1)
+                      : AppColors.textSub.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Icon(
@@ -394,7 +395,7 @@ class _RemoteFolderPickerState extends State<RemoteFolderPicker> {
                       Text(
                         _formatSize(item.size!),
                         style: TextStyle(
-                          color: AppColors.textSub.withOpacity(0.7),
+                          color: AppColors.textSub.withValues(alpha: 0.7),
                           fontSize: 11,
                         ),
                       ),

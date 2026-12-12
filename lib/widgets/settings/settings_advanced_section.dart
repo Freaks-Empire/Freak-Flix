@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'dart:convert';
@@ -12,7 +12,7 @@ import '../../models/stash_endpoint.dart';
 import '../settings_widgets.dart';
 
 class SettingsAdvancedSection extends StatefulWidget {
-  const SettingsAdvancedSection({Key? key}) : super(key: key);
+  const SettingsAdvancedSection({super.key});
 
   @override
   State<SettingsAdvancedSection> createState() =>
@@ -255,8 +255,9 @@ class _SettingsAdvancedSectionState extends State<SettingsAdvancedSection> {
               ),
               FilledButton(
                 onPressed: () {
-                  if (_stashNameCtrl.text.isEmpty || _stashUrlCtrl.text.isEmpty)
+                  if (_stashNameCtrl.text.isEmpty || _stashUrlCtrl.text.isEmpty) {
                     return;
+                  }
 
                   final newEp = StashEndpoint(
                     id: existing?.id,
@@ -333,10 +334,10 @@ class _SettingsAdvancedSectionState extends State<SettingsAdvancedSection> {
           barrierDismissible: false,
           builder: (ctx) => AlertDialog(
             backgroundColor: AppColors.surface,
-            title: Row(
+            title: const Row(
               children: [
-                const Icon(LucideIcons.downloadCloud, color: AppColors.accent),
-                const SizedBox(width: 8),
+                Icon(LucideIcons.downloadCloud, color: AppColors.accent),
+                SizedBox(width: 8),
                 Expanded(child: Text('Update Available', style: TextStyle(fontSize: 18))),
               ],
             ),
@@ -345,18 +346,18 @@ class _SettingsAdvancedSectionState extends State<SettingsAdvancedSection> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  const Text(
                     'A new version is available!',
                     style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textMain),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Current: Build $currentBuild',
-                    style: TextStyle(color: AppColors.textSub),
+                    style: const TextStyle(color: AppColors.textSub),
                   ),
                   Text(
                     'Latest: $releaseName',
-                    style: TextStyle(color: AppColors.accent, fontWeight: FontWeight.w600),
+                    style: const TextStyle(color: AppColors.accent, fontWeight: FontWeight.w600),
                   ),
                   const SizedBox(height: 16),
                   Container(
@@ -369,7 +370,7 @@ class _SettingsAdvancedSectionState extends State<SettingsAdvancedSection> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
+                        const Text(
                           'Release Notes:',
                           style: TextStyle(fontWeight: FontWeight.bold, color: AppColors.textMain, fontSize: 12),
                         ),
@@ -378,7 +379,7 @@ class _SettingsAdvancedSectionState extends State<SettingsAdvancedSection> {
                           releaseBody.length > 500 
                             ? '${releaseBody.substring(0, 500)}...' 
                             : releaseBody,
-                          style: TextStyle(color: AppColors.textSub, fontSize: 11),
+                          style: const TextStyle(color: AppColors.textSub, fontSize: 11),
                         ),
                       ],
                     ),

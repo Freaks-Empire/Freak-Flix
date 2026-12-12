@@ -1,5 +1,6 @@
 /// lib/widgets/loading_indicator.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 
 class LoadingIndicator extends StatelessWidget {
   final String? message;

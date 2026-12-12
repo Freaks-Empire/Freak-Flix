@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../settings_widgets.dart';
 
 /// A simple bar chart showing watch activity over the last 7 days
@@ -34,7 +34,7 @@ class ProfileActivityChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: AppColors.accent.withOpacity(0.2),
+                  color: AppColors.accent.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Icon(
@@ -72,7 +72,7 @@ class ProfileActivityChart extends StatelessWidget {
                           Text(
                             '${entry.value}m',
                             style: TextStyle(
-                              color: AppColors.textSub.withOpacity(0.7),
+                              color: AppColors.textSub.withValues(alpha: 0.7),
                               fontSize: 10,
                             ),
                           ),
@@ -90,7 +90,7 @@ class ProfileActivityChart extends StatelessWidget {
                                 colors: percentage > 0
                                     ? [
                                         AppColors.accent,
-                                        AppColors.accent.withOpacity(0.6),
+                                        AppColors.accent.withValues(alpha: 0.6),
                                       ]
                                     : [
                                         AppColors.border,
@@ -101,7 +101,7 @@ class ProfileActivityChart extends StatelessWidget {
                               boxShadow: percentage > 0
                                   ? [
                                       BoxShadow(
-                                        color: AppColors.accent.withOpacity(0.3),
+                                        color: AppColors.accent.withValues(alpha: 0.3),
                                         blurRadius: 8,
                                         offset: const Offset(0, 2),
                                       ),
@@ -114,7 +114,7 @@ class ProfileActivityChart extends StatelessWidget {
                         Text(
                           entry.key,
                           style: TextStyle(
-                            color: AppColors.textSub.withOpacity(0.8),
+                            color: AppColors.textSub.withValues(alpha: 0.8),
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
                           ),
@@ -143,14 +143,14 @@ class ProfileActivityChart extends StatelessWidget {
         children: [
           Icon(
             Icons.bar_chart_rounded,
-            color: AppColors.textSub.withOpacity(0.3),
+            color: AppColors.textSub.withValues(alpha: 0.3),
             size: 48,
           ),
           const SizedBox(height: 12),
           Text(
             'No watch activity yet',
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.6),
+              color: AppColors.textSub.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -158,7 +158,7 @@ class ProfileActivityChart extends StatelessWidget {
           Text(
             'Start watching to see your activity here',
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.4),
+              color: AppColors.textSub.withValues(alpha: 0.4),
               fontSize: 12,
             ),
           ),

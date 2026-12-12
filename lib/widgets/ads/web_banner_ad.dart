@@ -1,7 +1,8 @@
 /// lib/widgets/ads/web_banner_ad.dart
 /// Web-specific banner ad widget using Adsterra
+library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 
 // Conditional import for web
@@ -15,10 +16,10 @@ class WebBannerAd extends StatelessWidget {
   final double height;
   
   const WebBannerAd({
-    Key? key,
+    super.key,
     this.width = 728,
     this.height = 90,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

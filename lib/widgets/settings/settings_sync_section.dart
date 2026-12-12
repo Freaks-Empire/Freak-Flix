@@ -2,9 +2,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../providers/library_provider.dart';
 import '../../providers/profile_provider.dart';
@@ -15,7 +15,7 @@ import '../../utils/downloader/downloader.dart'; // For downloadJson on web
 import '../settings_widgets.dart';
 
 class SettingsSyncSection extends StatefulWidget {
-  const SettingsSyncSection({Key? key}) : super(key: key);
+  const SettingsSyncSection({super.key});
 
   @override
   State<SettingsSyncSection> createState() => _SettingsSyncSectionState();
@@ -68,7 +68,7 @@ class _SettingsSyncSectionState extends State<SettingsSyncSection> {
             if (primaryAccount != null)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                color: AppColors.surface.withOpacity(0.5),
+                color: AppColors.surface.withValues(alpha: 0.5),
                 child: Row(children: [
                   Icon(Icons.circle, size: 8, color: Colors.blue.shade400),
                   const SizedBox(width: 8),
@@ -117,7 +117,7 @@ class _SettingsSyncSectionState extends State<SettingsSyncSection> {
                    title: const Text('Auto Backup', style: TextStyle(color: AppColors.textMain, fontWeight: FontWeight.normal, fontSize: 16)),
                    subtitle: const Text('Backup to OneDrive every 30 mins.', style: TextStyle(color: AppColors.textSub, fontSize: 12)),
                    tileColor: Colors.transparent, 
-                   activeColor: const Color(0xFF0078D4),
+                   activeThumbColor: const Color(0xFF0078D4),
                    value: settings.autoBackupEnabled,
                    onChanged: (val) => settings.toggleAutoBackup(val),
                 ),

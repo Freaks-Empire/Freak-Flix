@@ -18,10 +18,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: 'zulu'
           java-version: '17'
@@ -41,6 +41,43 @@ jobs:
           echo "GRAPH_TENANT_ID=${{ secrets.GRAPH_TENANT_ID }}" >> .env
           echo "TRAKT_CLIENT_ID=${{ secrets.TRAKT_CLIENT_ID }}" >> .env
 
+      - name: Run tests
+        run: flutter test
+
+      - name: Configure Gradle Maven Central mirror
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-mirror.gradle <<'EOF'
+          def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          def CENTRAL = 'https://repo.maven.apache.org/maven2/'
+          def PORTAL = 'https://plugins.gradle.org/m2/'
+
+          def redirect = { org.gradle.api.artifacts.dsl.RepositoryHandler repos ->
+            repos.all { repo ->
+              if (!(repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository)) return
+              def url = repo.url?.toString() ?: ''
+              if (url.startsWith(CENTRAL) || url.startsWith(PORTAL)) {
+                repo.url = java.net.URI.create(MIRROR)
+              }
+            }
+          }
+
+          allprojects {
+            buildscript { redirect(buildscript.repositories) }
+            redirect(repositories)
+          }
+          EOF
+
+      - name: Cache Gradle packages
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
       - name: Build APK
         run: flutter build apk --release
 
@@ -50,14 +87,14 @@ jobs:
           cp build/app/outputs/flutter-apk/app-release.apk release/freakflix-android-${{ github.run_number }}.apk
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: android-release-apk
           path: release/freakflix-android-${{ github.run_number }}.apk
 
       - name: Publish Release
         if: github.ref == 'refs/heads/main'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: build-${{ github.run_number }}
           name: Build ${{ github.run_number }}

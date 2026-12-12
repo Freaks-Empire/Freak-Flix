@@ -1,10 +1,10 @@
 /// lib/screens/setup_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../providers/settings_provider.dart';
 import '../providers/profile_provider.dart';
-import '../models/user_profile.dart';
 import '../models/stash_endpoint.dart';
 import 'package:uuid/uuid.dart';
 
@@ -133,11 +133,11 @@ class _SetupScreenState extends State<SetupScreen> {
   }
 
   Widget _buildWelcomeStep() {
-    return Padding(
-      padding: const EdgeInsets.all(32.0),
+    return const Padding(
+      padding: EdgeInsets.all(32.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: const [
+        children: [
           Icon(Icons.movie_filter, size: 80, color: Colors.blueAccent),
           SizedBox(height: 24),
           Text(

@@ -1,5 +1,6 @@
 /// lib/widgets/discover_section.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import '../models/tmdb_item.dart';
 import 'discover_card.dart';
 

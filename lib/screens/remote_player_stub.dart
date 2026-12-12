@@ -1,7 +1,8 @@
 /// lib/screens/remote_player_stub.dart
 /// Stub file for conditional imports - won't be used at runtime.
+library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 Widget buildEmbedPlayer(String embedUrl) {
   return const Center(

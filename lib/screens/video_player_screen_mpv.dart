@@ -1,12 +1,12 @@
 import 'dart:async';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:provider/provider.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../models/media_item.dart';
@@ -101,7 +101,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
     // Validate video file format
     final videoValidation = SimpleVideoValidator.validateVideo(url);
-    if (!videoValidation['is_supported'] as bool) {
+    if (!videoValidation['is_supported']) {
       SecureLogger.warning('Unsupported video format', 'VideoPlayer');
       if (mounted) {
         setState(() {
@@ -404,8 +404,9 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
 
   void _cycleFit() {
     setState(() {
-      if (_fit == BoxFit.contain) _fit = BoxFit.cover;
-      else if (_fit == BoxFit.cover) _fit = BoxFit.fill;
+      if (_fit == BoxFit.contain) {
+        _fit = BoxFit.cover;
+      } else if (_fit == BoxFit.cover) _fit = BoxFit.fill;
       else _fit = BoxFit.contain;
     });
   }
@@ -499,7 +500,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
                       child: Container(
-                        color: Colors.black.withOpacity(0.4),
+                        color: Colors.black.withValues(alpha: 0.4),
                         alignment: Alignment.center,
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
@@ -551,7 +552,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                       icon: const Icon(LucideIcons.skipForward),
                       label: const Text("Skip Intro"),
                       style: FilledButton.styleFrom(
-                        backgroundColor: Colors.white.withOpacity(0.9),
+                        backgroundColor: Colors.white.withValues(alpha: 0.9),
                         foregroundColor: Colors.black,
                       ),
                     ).animate().fadeIn().slideX(begin: 0.2, end: 0),
@@ -567,7 +568,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   void _showAudioSubsModal() {
     showModalBottomSheet(
       context: context,
-      backgroundColor: const Color(0xFF1E1E1E).withOpacity(0.95), // Glassy dark
+      backgroundColor: const Color(0xFF1E1E1E).withValues(alpha: 0.95), // Glassy dark
       barrierColor: Colors.black54,
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(16))),
       builder: (ctx) {

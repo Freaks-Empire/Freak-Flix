@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/library_provider.dart';
@@ -67,7 +67,7 @@ class _AnimeScreenState extends State<AnimeScreen> {
                     gradient: LinearGradient(
                       begin: Alignment.topCenter, 
                       end: Alignment.bottomCenter,
-                      colors: [Colors.transparent, Colors.black.withOpacity(0.9)],
+                      colors: [Colors.transparent, Colors.black.withValues(alpha: 0.9)],
                     ),
                   ),
                   padding: const EdgeInsets.all(24),

@@ -1,10 +1,11 @@
 /// lib/screens/remote_player_web.dart
 /// Web-specific implementation using iframe.
+library;
 
 // ignore: avoid_web_libraries_in_flutter
 import 'dart:html' as html;
 import 'dart:ui_web' as ui_web;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Builds an iframe-based embed player for Flutter Web.
 Widget buildEmbedPlayer(String embedUrl) {

@@ -1,6 +1,7 @@
 /// lib/screens/adult_screen.dart
+library;
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 
@@ -152,7 +153,7 @@ class _AdultScreenState extends State<AdultScreen> {
                   Text(
                     '${filteredItems.length} items',
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.textTheme.bodyMedium?.color?.withOpacity(0.6),
+                      color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
                     ),
                   ),
                 ],
@@ -229,7 +230,7 @@ class _HeroBanner extends StatelessWidget {
           color: Colors.grey[900],
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.4),
+              color: Colors.black.withValues(alpha: 0.4),
               blurRadius: 20,
               offset: const Offset(0, 8),
             ),
@@ -253,8 +254,8 @@ class _HeroBanner extends StatelessWidget {
                   end: Alignment.bottomCenter,
                   colors: [
                     Colors.transparent,
-                    Colors.black.withOpacity(0.3),
-                    Colors.black.withOpacity(0.9),
+                    Colors.black.withValues(alpha: 0.3),
+                    Colors.black.withValues(alpha: 0.9),
                   ],
                   stops: const [0.3, 0.6, 1.0],
                 ),
@@ -299,7 +300,7 @@ class _HeroBanner extends StatelessWidget {
                         if (item.year != null) item.year.toString(),
                         if (item.runtimeMinutes != null) '${item.runtimeMinutes}m',
                       ].join(' • '),
-                      style: TextStyle(color: Colors.white.withOpacity(0.7), fontSize: 13),
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 13),
                     ),
                   const SizedBox(height: 12),
                   ElevatedButton.icon(
@@ -392,7 +393,7 @@ class _SectionCard extends StatelessWidget {
           color: Colors.grey[900],
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -415,7 +416,7 @@ class _SectionCard extends StatelessWidget {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [Colors.transparent, Colors.black.withOpacity(0.8)],
+                  colors: [Colors.transparent, Colors.black.withValues(alpha: 0.8)],
                 ),
               ),
             ),
@@ -440,7 +441,7 @@ class _SectionCard extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(8),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.4),
+                  color: Colors.black.withValues(alpha: 0.4),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.play_arrow, color: Colors.white, size: 28),
@@ -471,7 +472,7 @@ class _SceneCard extends StatelessWidget {
           color: theme.colorScheme.surface,
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black.withValues(alpha: 0.2),
               blurRadius: 8,
               offset: const Offset(0, 4),
             ),
@@ -497,7 +498,7 @@ class _SceneCard extends StatelessWidget {
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [Colors.transparent, Colors.black.withOpacity(0.7)],
+                    colors: [Colors.transparent, Colors.black.withValues(alpha: 0.7)],
                   ),
                 ),
               ),
@@ -529,7 +530,7 @@ class _SceneCard extends StatelessWidget {
                       if (item.runtimeMinutes != null) '${item.runtimeMinutes}m',
                     ].join(' • '),
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.6),
+                      color: Colors.white.withValues(alpha: 0.6),
                       fontSize: 11,
                     ),
                   ),
@@ -542,7 +543,7 @@ class _SceneCard extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Colors.black.withOpacity(0.35),
+                  color: Colors.black.withValues(alpha: 0.35),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.play_arrow, color: Colors.white, size: 32),
@@ -558,7 +559,7 @@ class _SceneCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: item.type == MediaType.movie 
                       ? const Color(0xFFD32F2F) 
-                      : Colors.black.withOpacity(0.6),
+                      : Colors.black.withValues(alpha: 0.6),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Text(

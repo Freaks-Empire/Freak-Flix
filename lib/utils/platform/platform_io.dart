@@ -1,4 +1,5 @@
 /// lib/utils/platform/platform_io.dart
+library;
 import 'dart:io' as io;
 
 class Platform {

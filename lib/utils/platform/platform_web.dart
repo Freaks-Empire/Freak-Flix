@@ -1,4 +1,5 @@
 /// lib/utils/platform/platform_web.dart
+library;
 
 class Platform {
   static const bool isWindows = false;

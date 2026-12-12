@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../providers/library_provider.dart';
@@ -17,7 +17,7 @@ import 'remote_connection_dialog.dart';
 import '../ads/web_banner_ad.dart';
 
 class SettingsLibrarySection extends StatefulWidget {
-  const SettingsLibrarySection({Key? key}) : super(key: key);
+  const SettingsLibrarySection({super.key});
 
   @override
   State<SettingsLibrarySection> createState() => _SettingsLibrarySectionState();
@@ -198,19 +198,19 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF3B82F6).withOpacity(0.15),
+            const Color(0xFF3B82F6).withValues(alpha: 0.15),
             AppColors.surface,
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF3B82F6).withOpacity(0.3)),
+        border: Border.all(color: const Color(0xFF3B82F6).withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: const Color(0xFF3B82F6).withOpacity(0.2),
+              color: const Color(0xFF3B82F6).withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Icon(LucideIcons.folderPlus, color: Color(0xFF3B82F6), size: 24),
@@ -231,7 +231,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 Text(
                   'Add local folders or connect cloud storage',
                   style: TextStyle(
-                    color: AppColors.textSub.withOpacity(0.7),
+                    color: AppColors.textSub.withValues(alpha: 0.7),
                     fontSize: 12,
                   ),
                 ),
@@ -393,7 +393,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.15),
+                        color: color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(_typeIcon(type), size: 20, color: color),
@@ -416,7 +416,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                                 ? 'No libraries added' 
                                 : '${folders.length} ${folders.length == 1 ? 'library' : 'libraries'} • ${stats.count} files • ${_formatSize(stats.sizeBytes)}',
                             style: TextStyle(
-                              color: AppColors.textSub.withOpacity(0.7),
+                              color: AppColors.textSub.withValues(alpha: 0.7),
                               fontSize: 12,
                             ),
                           ),
@@ -456,9 +456,9 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.bg.withOpacity(0.5),
+        color: AppColors.bg.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppColors.border.withOpacity(0.5)),
+        border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [
@@ -485,7 +485,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 Text(
                   '${stats.count} files • ${_formatSize(stats.sizeBytes)} • ${folder.sourceLabel}',
                   style: TextStyle(
-                    color: AppColors.textSub.withOpacity(0.6),
+                    color: AppColors.textSub.withValues(alpha: 0.6),
                     fontSize: 11,
                   ),
                 ),
@@ -623,7 +623,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.15),
+                        color: color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(icon, size: 20, color: color),
@@ -648,7 +648,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                                 Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                                   decoration: BoxDecoration(
-                                    color: Colors.amber.withOpacity(0.2),
+                                    color: Colors.amber.withValues(alpha: 0.2),
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: const Text(
@@ -668,7 +668,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                                 ? 'Not connected' 
                                 : '$accountCount ${accountCount == 1 ? 'account' : 'accounts'} connected',
                             style: TextStyle(
-                              color: AppColors.textSub.withOpacity(0.7),
+                              color: AppColors.textSub.withValues(alpha: 0.7),
                               fontSize: 12,
                             ),
                           ),
@@ -796,16 +796,16 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.bg.withOpacity(0.5),
+        color: AppColors.bg.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border.withOpacity(0.5)),
+        border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(icon, size: 16, color: color),
@@ -826,7 +826,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 Text(
                   '${account.host}:${account.port}',
                   style: TextStyle(
-                    color: AppColors.textSub.withOpacity(0.6),
+                    color: AppColors.textSub.withValues(alpha: 0.6),
                     fontSize: 11,
                   ),
                 ),
@@ -956,7 +956,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: color.withOpacity(0.15),
+                        color: color.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(icon, size: 20, color: color),
@@ -979,7 +979,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                                 ? 'Not connected' 
                                 : '${accounts.length} ${accounts.length == 1 ? 'account' : 'accounts'} connected',
                             style: TextStyle(
-                              color: AppColors.textSub.withOpacity(0.7),
+                              color: AppColors.textSub.withValues(alpha: 0.7),
                               fontSize: 12,
                             ),
                           ),
@@ -1045,16 +1045,16 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppColors.bg.withOpacity(0.5),
+        color: AppColors.bg.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: AppColors.border.withOpacity(0.5)),
+        border: Border.all(color: AppColors.border.withValues(alpha: 0.5)),
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: const Color(0xFF0078D4).withOpacity(0.1),
+              color: const Color(0xFF0078D4).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
             ),
             child: const Icon(LucideIcons.userCheck, size: 16, color: Color(0xFF0078D4)),
@@ -1075,7 +1075,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 Text(
                   account.userPrincipalName,
                   style: TextStyle(
-                    color: AppColors.textSub.withOpacity(0.6),
+                    color: AppColors.textSub.withValues(alpha: 0.6),
                     fontSize: 11,
                   ),
                 ),
@@ -1292,7 +1292,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
         Container(
           padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
-            color: color.withOpacity(0.2),
+            color: color.withValues(alpha: 0.2),
             borderRadius: BorderRadius.circular(6),
           ),
           child: Icon(icon, color: color, size: 16),
@@ -1331,12 +1331,12 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            const Color(0xFF8B5CF6).withOpacity(0.15),
+            const Color(0xFF8B5CF6).withValues(alpha: 0.15),
             AppColors.surface,
           ],
         ),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF8B5CF6).withOpacity(0.3)),
+        border: Border.all(color: const Color(0xFF8B5CF6).withValues(alpha: 0.3)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1357,7 +1357,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
               Text(
                 '${library.libraryFolders.length} ${library.libraryFolders.length == 1 ? 'library' : 'libraries'}',
                 style: TextStyle(
-                  color: AppColors.textSub.withOpacity(0.7),
+                  color: AppColors.textSub.withValues(alpha: 0.7),
                   fontSize: 13,
                 ),
               ),
@@ -1375,7 +1375,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
           Text(
             '$totalFiles files • ${_formatSize(totalSize)}',
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.7),
+              color: AppColors.textSub.withValues(alpha: 0.7),
               fontSize: 12,
             ),
           ),
@@ -1389,9 +1389,9 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.15),
+        color: color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.3)),
+        border: Border.all(color: color.withValues(alpha: 0.3)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -1433,7 +1433,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: typeColor.withOpacity(0.15),
+                    color: typeColor.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(_typeIcon(folder.type), size: 20, color: typeColor),
@@ -1463,7 +1463,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: typeColor.withOpacity(0.2),
+                              color: typeColor.withValues(alpha: 0.2),
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: Text(
@@ -1481,7 +1481,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                       Text(
                         '${stats.count} files • ${_formatSize(stats.sizeBytes)}',
                         style: TextStyle(
-                          color: AppColors.textSub.withOpacity(0.7),
+                          color: AppColors.textSub.withValues(alpha: 0.7),
                           fontSize: 12,
                         ),
                       ),
@@ -1514,7 +1514,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: AppColors.bg.withOpacity(0.5),
+              color: AppColors.bg.withValues(alpha: 0.5),
               borderRadius: const BorderRadius.only(
                 bottomLeft: Radius.circular(12),
                 bottomRight: Radius.circular(12),
@@ -1525,14 +1525,14 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 Icon(
                   folder.isCloud ? LucideIcons.cloud : LucideIcons.folder,
                   size: 12,
-                  color: AppColors.textSub.withOpacity(0.5),
+                  color: AppColors.textSub.withValues(alpha: 0.5),
                 ),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     folder.path.isEmpty ? '/' : folder.path,
                     style: TextStyle(
-                      color: AppColors.textSub.withOpacity(0.6),
+                      color: AppColors.textSub.withValues(alpha: 0.6),
                       fontSize: 11,
                       fontFamily: 'monospace',
                     ),
@@ -1572,7 +1572,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF3B82F6).withOpacity(0.15),
+                    color: const Color(0xFF3B82F6).withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: const Icon(LucideIcons.userCheck, size: 20, color: Color(0xFF3B82F6)),
@@ -1593,7 +1593,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                       Text(
                         account.userPrincipalName,
                         style: TextStyle(
-                          color: AppColors.textSub.withOpacity(0.7),
+                          color: AppColors.textSub.withValues(alpha: 0.7),
                           fontSize: 12,
                         ),
                       ),
@@ -1653,12 +1653,12 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
       ),
       child: Column(
         children: [
-          Icon(icon, size: 48, color: AppColors.textSub.withOpacity(0.3)),
+          Icon(icon, size: 48, color: AppColors.textSub.withValues(alpha: 0.3)),
           const SizedBox(height: 16),
           Text(
             message,
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.7),
+              color: AppColors.textSub.withValues(alpha: 0.7),
               fontSize: 14,
             ),
           ),
@@ -1736,7 +1736,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: AppColors.textSub.withOpacity(0.7),
+                        color: AppColors.textSub.withValues(alpha: 0.7),
                         fontSize: 12,
                       ),
                     ),
@@ -1784,7 +1784,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                 style: const TextStyle(color: AppColors.textMain),
                 decoration: InputDecoration(
                   hintText: 'e.g., My Movies',
-                  hintStyle: TextStyle(color: AppColors.textSub.withOpacity(0.5)),
+                  hintStyle: TextStyle(color: AppColors.textSub.withValues(alpha: 0.5)),
                   filled: true,
                   fillColor: AppColors.bg,
                   border: OutlineInputBorder(
@@ -1876,7 +1876,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
         title: const Text('Remove Library?', style: TextStyle(color: AppColors.textMain)),
         content: Text(
           'Remove "${folder.displayName}" from your library? Media files will not be deleted.',
-          style: TextStyle(color: AppColors.textSub.withOpacity(0.8)),
+          style: TextStyle(color: AppColors.textSub.withValues(alpha: 0.8)),
         ),
         actions: [
           TextButton(
@@ -1903,7 +1903,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
         title: const Text('Remove Account?', style: TextStyle(color: AppColors.textMain)),
         content: Text(
           'Remove "${account.displayName}" and all associated libraries?',
-          style: TextStyle(color: AppColors.textSub.withOpacity(0.8)),
+          style: TextStyle(color: AppColors.textSub.withValues(alpha: 0.8)),
         ),
         actions: [
           TextButton(
@@ -2135,7 +2135,7 @@ class _SettingsLibrarySectionState extends State<SettingsLibrarySection> {
                   style: const TextStyle(color: AppColors.textMain),
                   decoration: InputDecoration(
                     hintText: 'e.g., My Movies, Kids TV',
-                    hintStyle: TextStyle(color: AppColors.textSub.withOpacity(0.5)),
+                    hintStyle: TextStyle(color: AppColors.textSub.withValues(alpha: 0.5)),
                     filled: true,
                     fillColor: AppColors.bg,
                     border: OutlineInputBorder(

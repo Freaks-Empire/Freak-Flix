@@ -1,4 +1,5 @@
 /// lib/models/tmdb_person.dart
+library;
 import 'tmdb_item.dart';
 
 class TmdbPerson {

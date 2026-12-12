@@ -1,6 +1,7 @@
 /// lib/widgets/safe_network_image.dart
+library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Network image that fails gracefully and shows a placeholder on 404/other errors.
 class SafeNetworkImage extends StatelessWidget {

@@ -1,8 +1,7 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class PremiumVideoControls extends StatefulWidget {
   final Player player;
@@ -107,7 +106,7 @@ class _PremiumVideoControlsState extends State<PremiumVideoControls> {
               filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-                color: Colors.black.withOpacity(0.4),
+                color: Colors.black.withValues(alpha: 0.4),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -145,7 +144,7 @@ class _PremiumVideoControlsState extends State<PremiumVideoControls> {
                                   activeTrackColor: _accentColor,
                                   inactiveTrackColor: Colors.white24,
                                   thumbColor: _accentColor,
-                                  overlayColor: _accentColor.withOpacity(0.2),
+                                  overlayColor: _accentColor.withValues(alpha: 0.2),
                                   trackShape: _CustomTrackShape(),
                                 ),
                                 child: Slider(

@@ -1,7 +1,7 @@
 /// lib/widgets/media_card.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import '../models/media_item.dart';
-import '../screens/details_screen.dart';
 import '../providers/library_provider.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
@@ -83,7 +83,7 @@ class MediaCard extends StatelessWidget {
                                 
                                 return DecoratedBox(
                                   decoration: BoxDecoration(
-                                    color: Colors.black.withOpacity(0.6),
+                                    color: Colors.black.withValues(alpha: 0.6),
                                     shape: BoxShape.circle,
                                   ),
                                   child: const Padding(

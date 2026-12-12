@@ -1,5 +1,6 @@
 /// lib/widgets/section_header.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
