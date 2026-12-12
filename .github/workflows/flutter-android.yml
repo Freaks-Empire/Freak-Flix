@@ -59,7 +59,6 @@ jobs:
                 repo.url = java.net.URI.create(MIRROR)
               }
             }
-            repos.maven { url java.net.URI.create(CENTRAL) }
           }
 
           allprojects {
