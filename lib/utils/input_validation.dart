@@ -1,6 +1,8 @@
 /// lib/utils/input_validation.dart
 /// Utilities for validating user input to prevent security issues
 
+import 'dart:io';
+
 class InputValidation {
   // Private networks to prevent SSRF attacks (RFC 1918, RFC 6598, RFC 2544, RFC 5737, etc.)
   // Using CIDR ranges for proper IP range validation
@@ -62,11 +64,28 @@ class InputValidation {
       return 'Host is required';
     }
 
-    final trimmed = hostname.trim();
+    var trimmed = hostname.trim();
+
+    // Iteratively URL-decode FIRST, rejecting invalid % escapes
+    final decoded = _iterativelyDecode(trimmed);
+    if (decoded == null) {
+      return 'Hostname contains invalid percent-encoding';
+    }
 
     // Length validation
-    if (trimmed.length > 253) {
+    if (trimmed.length > 253 || decoded.length > 253) {
       return 'Hostname too long (max 253 characters)';
+    }
+
+    // Strip %<zone> only for IPv6 hosts (containing ':')
+    if (trimmed.contains(':')) {
+      final zoneStart = trimmed.indexOf('%');
+      if (zoneStart != -1) {
+        if (zoneStart == trimmed.length - 1) {
+          return 'Hostname contains empty IPv6 zone ID';
+        }
+        trimmed = trimmed.substring(0, zoneStart);
+      }
     }
 
     // Check for blocked hostnames (exact match)
@@ -77,14 +96,23 @@ class InputValidation {
       }
     }
 
-    // Check if it's an IP address (IPv4 or IPv6) in various notations
-    final ipValidation = _validateIpAddress(trimmed);
+    // Check if it's an IP address (IPv4 or IPv6) in various notations,
+    // on both the raw and the decoded form
+    final ipValidation = _validateIpAddress(trimmed) ?? _validateIpAddress(decoded);
     if (ipValidation != null) {
       return ipValidation;
     }
 
+    // Inspect parsed InternetAddress.rawAddress bytes for IPv6
+    // loopback/ULA/link-local and IPv4-mapped private ranges
+    final rawValidation =
+        _validateRawAddressBytes(trimmed) ?? _validateRawAddressBytes(decoded);
+    if (rawValidation != null) {
+      return rawValidation;
+    }
+
     // Check for hostname with embedded IP in various notations (e.g., 127-0-0-1.example.com, 0x7f000001.example.com)
-    if (_containsObfuscatedIp(trimmed)) {
+    if (_containsObfuscatedIp(trimmed) || _containsObfuscatedIp(decoded)) {
       return 'Obfuscated IP addresses not allowed';
     }
 
@@ -112,6 +140,11 @@ class InputValidation {
   static String? _validateIpAddress(String input) {
     // IPv4 dotted decimal
     if (RegExp(r'^\d+\.\d+\.\d+\.\d+$').hasMatch(input)) {
+      // Flag octal-encoded octets (leading zero, more than one digit);
+      // a plain '0' octet (e.g. in 1.0.0.1) stays valid
+      if (input.split('.').any((o) => o.length > 1 && o.startsWith('0'))) {
+        return 'Octal-encoded IP octets not allowed';
+      }
       final ip = _parseIpv4Decimal(input);
       if (ip != null && _isPrivateIpv4(ip)) {
         return 'Private IP addresses not allowed';
@@ -165,6 +198,76 @@ class InputValidation {
     }
 
     return null;
+  }
+
+  /// Iteratively URL-decodes until stable (max 5 passes).
+  /// Returns null when decoding fails (invalid % escape / malformed UTF-8).
+  static String? _iterativelyDecode(String input) {
+    var current = input;
+    for (var i = 0; i < 5; i++) {
+      String next;
+      try {
+        next = Uri.decodeComponent(current);
+      } on FormatException {
+        return null;
+      } on ArgumentError {
+        return null;
+      }
+      if (next == current) break;
+      current = next;
+    }
+    return current;
+  }
+
+  /// Inspects InternetAddress.rawAddress bytes (no DNS lookup) for
+  /// IPv4 RFC1918/loopback/link-local/CGNAT and IPv6 loopback, unspecified,
+  /// ULA, link-local, multicast and IPv4-mapped private ranges.
+  static String? _validateRawAddressBytes(String host) {
+    final addr = InternetAddress.tryParse(host);
+    if (addr == null) return null;
+
+    final raw = addr.rawAddress;
+
+    if (addr.type == InternetAddressType.IPv4) {
+      return _isPrivateOrReservedIpv4Bytes(raw)
+          ? 'Private/reserved IP addresses not allowed'
+          : null;
+    }
+
+    // IPv6: 16 raw address bytes
+    final isLoopback = raw[15] == 1 && raw.sublist(0, 15).every((b) => b == 0);
+    final isUnspecified = raw.every((b) => b == 0);
+    final isUla = raw[0] == 0xFC || raw[0] == 0xFD;
+    final isLinkLocal = raw[0] == 0xFE && (raw[1] & 0xC0) == 0x80;
+    final isMulticast = raw[0] == 0xFF;
+
+    if (isLoopback || isUnspecified || isUla || isLinkLocal || isMulticast) {
+      return 'Private/reserved IPv6 addresses not allowed';
+    }
+
+    // IPv4-mapped (::ffff:a.b.c.d): check the embedded IPv4 bytes
+    if (raw[10] == 0xFF &&
+        raw[11] == 0xFF &&
+        raw.sublist(0, 10).every((b) => b == 0)) {
+      if (_isPrivateOrReservedIpv4Bytes(raw.sublist(12))) {
+        return 'IPv4-mapped private IP addresses not allowed';
+      }
+    }
+
+    return null;
+  }
+
+  static bool _isPrivateOrReservedIpv4Bytes(List<int> raw) {
+    final o1 = raw[0], o2 = raw[1];
+    return o1 == 0 ||
+        o1 == 10 ||
+        o1 == 127 ||
+        (o1 == 100 && o2 >= 64 && o2 <= 127) ||
+        (o1 == 169 && o2 == 254) ||
+        (o1 == 172 && o2 >= 16 && o2 <= 31) ||
+        (o1 == 192 && o2 == 168) ||
+        (o1 == 198 && (o2 == 18 || o2 == 19)) ||
+        o1 >= 224;
   }
 
   /// Checks for obfuscated IP in hostname (e.g., 127-0-0-1.example.com, 0x7f000001.example.com)
@@ -308,6 +411,11 @@ class InputValidation {
       return 'Username too long (max 255 characters)';
     }
 
+    // Prevent control character injection (newlines, tabs, etc.)
+    if (RegExp(r'[\x00-\x1F\x7F]').hasMatch(trimmed)) {
+      return 'Username contains control characters';
+    }
+
     // Prevent command injection
     if (RegExp(r'[;&|`$()]').hasMatch(trimmed)) {
       return 'Username contains invalid characters';
@@ -351,15 +459,33 @@ class InputValidation {
 
     final trimmed = path.trim();
 
-    // Check for dangerous patterns
-    for (final pattern in _dangerousPatterns) {
-      if (pattern.hasMatch(trimmed)) {
-        return 'Path contains invalid characters or patterns';
+    // Iteratively URL-decode FIRST, rejecting invalid % escapes
+    // (also rejects non-standard %u002f-style escapes), then validate
+    // both the raw and the fully decoded form
+    final decoded = _iterativelyDecode(trimmed);
+    if (decoded == null) {
+      return 'Path contains invalid percent-encoding';
+    }
+
+    // Unicode homoglyph defense: reject non-ASCII characters so
+    // fullwidth dots/slashes (．/／) and look-alike codepoints cannot
+    // bypass the traversal patterns below
+    final formsToCheck = [trimmed, decoded];
+    for (final form in formsToCheck) {
+      if (form.runes.any((r) => r > 0x7F)) {
+        return 'Path contains non-ASCII characters';
+      }
+
+      // Check for dangerous patterns
+      for (final pattern in _dangerousPatterns) {
+        if (pattern.hasMatch(form)) {
+          return 'Path contains invalid characters or patterns';
+        }
       }
     }
 
     // Prevent extremely long paths
-    if (trimmed.isEmpty || trimmed.length > 4096) {
+    if (trimmed.isEmpty || trimmed.length > 4096 || decoded.length > 4096) {
       return 'Path too long';
     }
 
