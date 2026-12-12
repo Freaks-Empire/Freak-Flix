@@ -1,4 +1,5 @@
 /// lib/providers/library_provider.dart
+library;
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_foreground_task/flutter_foreground_task.dart';
@@ -20,7 +21,6 @@ import '../models/discover_type.dart';
 import '../models/cast_member.dart';
 import '../services/graph_auth_service.dart' as graph_auth;
 import '../services/persistence_service.dart';
-import '../services/tmdb_discover_service.dart';
 import '../services/metadata_service.dart';
 import '../services/sidecar_service.dart';
 import '../services/task_queue_service.dart';
@@ -535,7 +535,7 @@ class LibraryProvider extends ChangeNotifier {
         _allItems = MediaItem.listFromJson(raw);
       } else {
         final bytes = base64Decode(raw);
-        final decompressed = GZipDecoder().decodeBytes(bytes);
+        final decompressed = const GZipDecoder().decodeBytes(bytes);
         final jsonStr = utf8.decode(decompressed);
         _allItems = MediaItem.listFromJson(jsonStr);
       }
@@ -1307,8 +1307,9 @@ class LibraryProvider extends ChangeNotifier {
                   initialIsAdult = true;
                   initialType = MediaType.scene;
                 }
-                if (parentFolder.type == LibraryType.anime)
+                if (parentFolder.type == LibraryType.anime) {
                   initialIsAnime = true;
+                }
               }
 
               final adjustedItem = newItem.copyWith(

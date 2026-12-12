@@ -3,7 +3,7 @@
 // A comprehensive screen for managing user profile, quick actions,
 // service integrations, and app settings.
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -507,24 +507,22 @@ class _ServiceStatusTile extends StatelessWidget {
                 ),
               ),
               // Status Indicator
-              Container(
-                child: OutlinedButton.icon(
-                  onPressed: onAction,
-                  style: OutlinedButton.styleFrom(
-                    foregroundColor: isConnected ? Colors.green : Colors.grey,
-                    side: BorderSide(color: isConnected ? Colors.green : Colors.grey),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    textStyle: const TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
+              OutlinedButton.icon(
+                onPressed: onAction,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: isConnected ? Colors.green : Colors.grey,
+                  side: BorderSide(color: isConnected ? Colors.green : Colors.grey),
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  textStyle: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
                   ),
-                  icon: Icon(
-                    isConnected ? Icons.check_circle : Icons.cancel,
-                    size: 16,
-                  ),
-                  label: Text(isConnected ? 'Sync Now' : 'Connect'),
                 ),
+                icon: Icon(
+                  isConnected ? Icons.check_circle : Icons.cancel,
+                  size: 16,
+                ),
+                label: Text(isConnected ? 'Sync Now' : 'Connect'),
               ),
             ],
           ),

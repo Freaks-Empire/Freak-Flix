@@ -1,5 +1,6 @@
 /// lib/models/discover_filter.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 
 class DiscoverFilter {
   final int? genreId; // TMDB genre id, null = all

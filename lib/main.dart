@@ -1,9 +1,8 @@
 /// lib/main.dart
+library;
 
-import 'package:flutter/material.dart';
 import 'services/monitoring/monitoring.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart' show FileNotFoundError;
 import 'package:media_kit/media_kit.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
@@ -18,6 +17,7 @@ import 'services/analytics_service.dart';
 
 
 import 'package:flutter/foundation.dart'; // For PlatformDispatcher
+import 'package:flutter/widgets.dart'; // For WidgetsFlutterBinding
 import 'utils/logger.dart';
 
 import 'package:flutter_web_plugins/url_strategy.dart';
@@ -171,25 +171,6 @@ void main() async {
   }, (Object error, StackTrace stackTrace) {
     MonitoringService.recordError(error, stackTrace);
   });
-}
-
-void _runErrorApp(String message) {
-  runApp(
-    MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
-            child: Text(
-              message,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 18),
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
 }
 
 

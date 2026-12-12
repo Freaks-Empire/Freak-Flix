@@ -1,4 +1,5 @@
 /// lib/utils/platform/platform.dart
+library;
 
 // Stub file for conditional imports
 export 'platform_stub.dart'

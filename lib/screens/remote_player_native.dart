@@ -1,7 +1,8 @@
 /// lib/screens/remote_player_native.dart
 /// Native implementation using webview_flutter for mobile/desktop.
+library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 
 /// Builds a WebView-based embed player for native platforms.

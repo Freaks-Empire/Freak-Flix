@@ -1,14 +1,12 @@
 /// lib/screens/details_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/media_item.dart';
-import '../models/tmdb_item.dart';
-import '../models/cast_member.dart'; 
 import '../providers/library_provider.dart';
 import '../providers/settings_provider.dart';
 import '../services/stash_db_service.dart';
-import '../models/stash_endpoint.dart';
 import '../services/tmdb_service.dart';
 
 import 'details/movie_details_screen.dart';

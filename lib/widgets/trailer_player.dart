@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -54,10 +54,10 @@ class _TrailerPlayerState extends State<TrailerPlayer> {
               image: DecorationImage(
                  image: NetworkImage('https://img.youtube.com/vi/${widget.videoId}/maxresdefault.jpg'),
                  fit: BoxFit.cover,
-                 colorFilter: ColorFilter.mode(Colors.black.withOpacity(0.4), BlendMode.darken),
+                 colorFilter: ColorFilter.mode(Colors.black.withValues(alpha: 0.4), BlendMode.darken),
               ),
               boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 10, offset: const Offset(0, 4)),
+                BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 10, offset: const Offset(0, 4)),
               ],
             ),
             clipBehavior: Clip.antiAlias,
@@ -69,7 +69,7 @@ class _TrailerPlayerState extends State<TrailerPlayer> {
                   child: Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: Colors.red.withOpacity(0.9),
+                      color: Colors.red.withValues(alpha: 0.9),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(Icons.play_arrow, color: Colors.white, size: 32),
@@ -88,7 +88,7 @@ class _TrailerPlayerState extends State<TrailerPlayer> {
           color: Colors.black,
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
-            BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 10, offset: const Offset(0, 4)),
+            BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 10, offset: const Offset(0, 4)),
           ],
         ),
         clipBehavior: Clip.antiAlias,

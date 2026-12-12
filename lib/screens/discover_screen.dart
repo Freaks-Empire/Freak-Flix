@@ -1,5 +1,6 @@
 /// lib/screens/discover_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/discover_filter.dart';
@@ -7,7 +8,6 @@ import '../models/discover_filter.dart';
 import '../models/discover_type.dart';
 import '../services/tmdb_discover_service.dart';
 import '../widgets/discover_filter_sheet.dart';
-import '../widgets/discover_section.dart';
 import '../providers/library_provider.dart';
 import '../widgets/home_media_card.dart';
 import '../models/media_item.dart';
@@ -89,7 +89,7 @@ class _DiscoverScreenState extends State<DiscoverScreen> with AutomaticKeepAlive
     }
 
     return Scaffold(
-      backgroundColor: theme.colorScheme.background,
+      backgroundColor: theme.colorScheme.surface,
       appBar: AppBar(
         title: Text(title),
         actions: [

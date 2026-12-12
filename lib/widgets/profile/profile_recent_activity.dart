@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:go_router/go_router.dart';
 import '../../models/media_item.dart';
@@ -37,7 +37,7 @@ class ProfileRecentActivity extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(6),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF06B6D4).withOpacity(0.2),
+                    color: const Color(0xFF06B6D4).withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: const Icon(
@@ -60,7 +60,7 @@ class ProfileRecentActivity extends StatelessWidget {
                 Text(
                   '${recentItems.length} items',
                   style: TextStyle(
-                    color: AppColors.textSub.withOpacity(0.6),
+                    color: AppColors.textSub.withValues(alpha: 0.6),
                     fontSize: 12,
                   ),
                 ),
@@ -113,7 +113,7 @@ class ProfileRecentActivity extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.3),
+                            color: Colors.black.withValues(alpha: 0.3),
                             blurRadius: 8,
                             offset: const Offset(0, 4),
                           ),
@@ -185,7 +185,7 @@ class ProfileRecentActivity extends StatelessWidget {
                         child: Container(
                           height: 4,
                           decoration: BoxDecoration(
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.black.withValues(alpha: 0.5),
                             borderRadius: const BorderRadius.only(
                               bottomLeft: Radius.circular(8),
                               bottomRight: Radius.circular(8),
@@ -195,9 +195,9 @@ class ProfileRecentActivity extends StatelessWidget {
                             alignment: Alignment.centerLeft,
                             widthFactor: progress,
                             child: Container(
-                              decoration: BoxDecoration(
+                              decoration: const BoxDecoration(
                                 color: AppColors.accent,
-                                borderRadius: const BorderRadius.only(
+                                borderRadius: BorderRadius.only(
                                   bottomLeft: Radius.circular(8),
                                 ),
                               ),
@@ -249,14 +249,14 @@ class ProfileRecentActivity extends StatelessWidget {
         children: [
           Icon(
             Icons.play_circle_outline_rounded,
-            color: AppColors.textSub.withOpacity(0.3),
+            color: AppColors.textSub.withValues(alpha: 0.3),
             size: 56,
           ),
           const SizedBox(height: 16),
           Text(
             'No watch history yet',
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.7),
+              color: AppColors.textSub.withValues(alpha: 0.7),
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),
@@ -266,7 +266,7 @@ class ProfileRecentActivity extends StatelessWidget {
             'Start watching content to build your activity history',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.5),
+              color: AppColors.textSub.withValues(alpha: 0.5),
               fontSize: 13,
             ),
           ),

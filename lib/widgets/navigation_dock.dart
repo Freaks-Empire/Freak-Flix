@@ -1,7 +1,8 @@
 /// lib/widgets/navigation_dock.dart
+library;
 
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/settings_provider.dart';
 
@@ -32,15 +33,15 @@ class NavigationDock extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
               decoration: BoxDecoration(
-                color: (isDark ? Colors.black : Colors.white).withOpacity(0.7),
+                color: (isDark ? Colors.black : Colors.white).withValues(alpha: 0.7),
                 borderRadius: BorderRadius.circular(30),
                 border: Border.all(
-                  color: (isDark ? Colors.white : Colors.black).withOpacity(0.1),
+                  color: (isDark ? Colors.white : Colors.black).withValues(alpha: 0.1),
                   width: 1.0,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withValues(alpha: 0.1),
                     blurRadius: 10,
                     offset: const Offset(0, 4),
                   ),
@@ -135,7 +136,7 @@ class _DockItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = isSelected
         ? theme.colorScheme.primary
-        : theme.colorScheme.onSurface.withOpacity(0.6);
+        : theme.colorScheme.onSurface.withValues(alpha: 0.6);
 
     return InkWell(
       onTap: onTap,

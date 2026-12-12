@@ -1,5 +1,6 @@
 /// lib/widgets/video_player/custom_track_shape.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 
 /// Custom slider track shape that removes the default padding at the ends.
 /// Used for video player progress bars to ensure full-width tracks.

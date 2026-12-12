@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:provider/provider.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../widgets/settings_widgets.dart';
 import '../widgets/activity_command_center.dart';
@@ -14,7 +13,7 @@ import '../widgets/settings/settings_sync_section.dart';
 import '../widgets/settings/settings_advanced_section.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({Key? key}) : super(key: key);
+  const SettingsScreen({super.key});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -46,7 +45,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 });
               },
               labelType: NavigationRailLabelType.all,
-              indicatorColor: AppColors.accent.withOpacity(0.2),
+              indicatorColor: AppColors.accent.withValues(alpha: 0.2),
               selectedIconTheme: const IconThemeData(color: AppColors.accent),
               unselectedIconTheme: const IconThemeData(color: AppColors.textSub),
               unselectedLabelTextStyle: const TextStyle(color: AppColors.textSub, fontSize: 11),

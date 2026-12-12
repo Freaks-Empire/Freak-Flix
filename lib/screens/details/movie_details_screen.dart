@@ -1,7 +1,7 @@
 /// lib/screens/details/movie_details_screen.dart
+library;
 import 'dart:ui';
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 import 'package:provider/provider.dart';
@@ -20,7 +20,6 @@ import '../../widgets/discover_card.dart';
 import '../../widgets/safe_network_image.dart';
 import '../../utils/logger.dart';
 import '../video_player_screen.dart';
-import 'actor_details_screen.dart';
 import '../../models/cast_member.dart';
 import 'package:go_router/go_router.dart';
 import '../../services/vidking_service.dart';
@@ -40,7 +39,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
   late final VideoController _controller;
   
   TmdbExtendedDetails? _details;
-  bool _muted = true; // Still used for backdrop video if local file plays? Or just remove backdrop video entirely for trailers?
+  final bool _muted = true; // Still used for backdrop video if local file plays? Or just remove backdrop video entirely for trailers?
   // Let's keep backdrop video logic ONLY for local files if we ever implement that, but for now we are removing dynamic YouTube backdrop.
   // Actually, the previous code used `Video` widget for backdrop. If we remove YouTube fetch, the backdrop will just be the image.
   // So we don't need _player for trailers anymore.
@@ -88,7 +87,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: Border(top: BorderSide(color: Colors.white.withOpacity(0.1))),
+          border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.1))),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -128,7 +127,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
         decoration: BoxDecoration(
           color: Theme.of(context).scaffoldBackgroundColor,
           borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          border: Border(top: BorderSide(color: Colors.white.withOpacity(0.1))),
+          border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.1))),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -199,7 +198,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final baseColor = theme.scaffoldBackgroundColor;
     final textColor = theme.textTheme.bodyLarge?.color ?? Colors.white;
-    final mutedTextColor = theme.textTheme.bodyMedium?.color?.withOpacity(0.7) ?? Colors.white54;
+    final mutedTextColor = theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.7) ?? Colors.white54;
 
     return Scaffold(
       backgroundColor: baseColor, 
@@ -223,9 +222,9 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      baseColor.withOpacity(0.2),
-                      baseColor.withOpacity(0.8),
-                      baseColor.withOpacity(0.95),
+                      baseColor.withValues(alpha: 0.2),
+                      baseColor.withValues(alpha: 0.8),
+                      baseColor.withValues(alpha: 0.95),
                       baseColor,
                     ],
                     stops: const [0.0, 0.4, 0.7, 1.0],
@@ -353,7 +352,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
               onPressed: () => Navigator.of(context).pop(),
               icon: Icon(Icons.arrow_back, color: textColor), // Adaptive back button color
               style: IconButton.styleFrom(
-                backgroundColor: baseColor.withOpacity(0.5), // Semi-transparent based on theme
+                backgroundColor: baseColor.withValues(alpha: 0.5), // Semi-transparent based on theme
                 foregroundColor: textColor,
               ),
             ),
@@ -370,7 +369,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 20, offset: const Offset(0, 10)),
+          BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 20, offset: const Offset(0, 10)),
         ],
       ),
       clipBehavior: Clip.antiAlias,
@@ -436,7 +435,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
                const SizedBox(width: 6),
                Text(rating, style: const TextStyle(fontWeight: FontWeight.bold)),
                const SizedBox(width: 8),
-               Text('${_current.voteCount ?? "2.3k"} ratings', style: TextStyle(color: mutedColor.withOpacity(0.5), fontSize: 12)),
+               Text('${_current.voteCount ?? "2.3k"} ratings', style: TextStyle(color: mutedColor.withValues(alpha: 0.5), fontSize: 12)),
              ],
              if (imdbId != null) ...[
                const SizedBox(width: 24),
@@ -456,7 +455,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
           style: theme.textTheme.bodyLarge?.copyWith(
             height: 1.6,
             fontSize: 16,
-            color: textColor.withOpacity(0.8),
+            color: textColor.withValues(alpha: 0.8),
           ),
           maxLines: 5,
           overflow: TextOverflow.ellipsis,
@@ -512,7 +511,7 @@ class _MovieDetailsScreenState extends State<MovieDetailsScreen> {
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(
                 foregroundColor: textColor,
-                side: BorderSide(color: mutedColor.withOpacity(0.3)),
+                side: BorderSide(color: mutedColor.withValues(alpha: 0.3)),
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 22),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
               ),
@@ -564,7 +563,7 @@ class _SimpleTag extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Default color logic
-    final defaultColor = Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7) ?? Colors.white70;
+    final defaultColor = Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7) ?? Colors.white70;
 
     return Text(
       text,
@@ -628,9 +627,9 @@ class _ReviewCard extends StatelessWidget {
       width: 300,
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.5),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.dividerColor.withOpacity(0.1)),
+        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

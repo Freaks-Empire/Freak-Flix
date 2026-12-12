@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'settings_widgets.dart'; // Reuse AppColors
 
 class TaskMonitorCard extends StatefulWidget {
@@ -10,12 +10,12 @@ class TaskMonitorCard extends StatefulWidget {
   final bool isVisible;
 
   const TaskMonitorCard({
-    Key? key,
+    super.key,
     required this.taskName,
     required this.progress,
     required this.logs,
     this.isVisible = true,
-  }) : super(key: key);
+  });
 
   @override
   State<TaskMonitorCard> createState() => _TaskMonitorCardState();
@@ -38,7 +38,7 @@ class _TaskMonitorCardState extends State<TaskMonitorCard> {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.border), // Zinc 800
               boxShadow: [
-                BoxShadow(color: Colors.black.withOpacity(0.2), blurRadius: 8, offset: const Offset(0, 4)),
+                BoxShadow(color: Colors.black.withValues(alpha: 0.2), blurRadius: 8, offset: const Offset(0, 4)),
               ],
             ),
             child: Column(
@@ -52,7 +52,7 @@ class _TaskMonitorCardState extends State<TaskMonitorCard> {
                       Row(
                         children: [
                           // Spinning Loader Icon
-                          SizedBox(
+                          const SizedBox(
                             height: 16, width: 16,
                             child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation(AppColors.accent)),
                           ),
@@ -129,7 +129,7 @@ class _TaskMonitorCardState extends State<TaskMonitorCard> {
                                 height: 1.4,
                               ),
                             ),
-                          )).toList(),
+                          )),
                       ],
                     ),
                   ),

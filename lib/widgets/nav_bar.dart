@@ -1,5 +1,6 @@
 /// lib/widgets/nav_bar.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 
 class NavBar extends StatelessWidget {
   final int index;
@@ -20,7 +21,7 @@ class NavBar extends StatelessWidget {
 
     return Material(
       elevation: 0,
-      color: theme.colorScheme.background,
+      color: theme.colorScheme.surface,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         child: Row(
@@ -47,9 +48,9 @@ class NavBar extends StatelessWidget {
                         const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                     decoration: BoxDecoration(
                       color: selected
-                          ? theme.colorScheme.primary.withOpacity(
-                              theme.brightness == Brightness.dark ? 0.22 : 0.12)
-                          : theme.colorScheme.surface.withOpacity(0.14),
+                          ? theme.colorScheme.primary.withValues(
+                              alpha: theme.brightness == Brightness.dark ? 0.22 : 0.12)
+                          : theme.colorScheme.surface.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(22),
                       border: Border.all(
                         color: selected
@@ -69,7 +70,7 @@ class NavBar extends StatelessWidget {
                             size: 18,
                             color: selected
                                 ? theme.colorScheme.primary
-                                : theme.colorScheme.onSurface.withOpacity(0.8),
+                                : theme.colorScheme.onSurface.withValues(alpha: 0.8),
                           ),
                           if (selected) ...[
                             const SizedBox(width: 6),

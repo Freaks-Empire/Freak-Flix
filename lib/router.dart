@@ -1,11 +1,9 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'services/monitoring/monitoring.dart';
-import 'package:provider/provider.dart';
 
 import 'providers/profile_provider.dart';
 import 'providers/settings_provider.dart';
-import 'providers/library_provider.dart';
 import 'utils/logger.dart';
 
 // Screens

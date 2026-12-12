@@ -1,13 +1,12 @@
 /// lib/widgets/discover_card.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:cached_network_image/cached_network_image.dart'; 
 import 'safe_network_image.dart';
 import 'package:go_router/go_router.dart';
 import '../models/tmdb_item.dart';
 import '../models/media_item.dart';
 import '../providers/library_provider.dart';
-import '../screens/details_screen.dart';
 
 class DiscoverCard extends StatelessWidget {
   final TmdbItem item;
@@ -98,7 +97,7 @@ class DiscoverCard extends StatelessWidget {
                       right: 6,
                       child: DecoratedBox(
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.36),
+                          color: Colors.black.withValues(alpha: 0.36),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: const Padding(
@@ -121,7 +120,7 @@ class DiscoverCard extends StatelessWidget {
                             
                             return DecoratedBox(
                               decoration: BoxDecoration(
-                                color: Colors.black.withOpacity(0.6),
+                                color: Colors.black.withValues(alpha: 0.6),
                                 shape: BoxShape.circle,
                               ),
                               child: Padding(
@@ -185,7 +184,7 @@ class _PosterFallback extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Container(
-      color: theme.colorScheme.surfaceVariant,
+      color: theme.colorScheme.surfaceContainerHighest,
       child: Center(
         child: Icon(
           type == TmdbMediaType.tv ? Icons.tv : Icons.movie,
@@ -241,7 +240,7 @@ class _MetaChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.45),
+        color: Colors.black.withValues(alpha: 0.45),
         borderRadius: BorderRadius.circular(8),
       ),
       child: Row(

@@ -1,5 +1,6 @@
 /// lib/utils/input_validation.dart
 /// Utilities for validating user input to prevent security issues
+library;
 
 import 'dart:io';
 

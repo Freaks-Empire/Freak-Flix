@@ -1,5 +1,6 @@
 /// lib/models/user_profile.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 
 class UserProfile {
   final String id;

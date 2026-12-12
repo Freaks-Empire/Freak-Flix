@@ -1,7 +1,7 @@
 /// lib/widgets/home_media_card.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import '../models/media_item.dart';
-import '../screens/details_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'safe_network_image.dart';
 
@@ -119,7 +119,7 @@ class HomeMediaCard extends StatelessWidget {
                     right: 4,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.55),
+                        color: Colors.black.withValues(alpha: 0.55),
                         borderRadius: BorderRadius.circular(999),
                       ),
                       padding: const EdgeInsets.all(4),
@@ -133,7 +133,7 @@ class HomeMediaCard extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 6, vertical: 2),
-                      color: Colors.black.withOpacity(0.55),
+                      color: Colors.black.withValues(alpha: 0.55),
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
@@ -151,7 +151,7 @@ class HomeMediaCard extends StatelessWidget {
                     child: LinearProgressIndicator(
                       value: progress,
                       minHeight: 4,
-                      backgroundColor: Colors.white.withOpacity(0.15),
+                      backgroundColor: Colors.white.withValues(alpha: 0.15),
                       valueColor: AlwaysStoppedAnimation<Color>(
                         theme.colorScheme.primary,
                       ),
@@ -173,7 +173,7 @@ class HomeMediaCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onBackground.withOpacity(0.7),
+                color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
               ),
             ),
           ],
@@ -186,7 +186,7 @@ class HomeMediaCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.8),
+        color: color.withValues(alpha: 0.8),
         borderRadius: BorderRadius.circular(4),
       ),
       child: Text(
@@ -222,7 +222,7 @@ class HomeMediaCard extends StatelessWidget {
     final season = item.season;
     final episode = item.episode;
     if (season != null && episode != null) {
-      return 'S${season} • E${episode}';
+      return 'S$season • E$episode';
     }
     if (item.year != null) return '${item.year}';
     return 'Episode';
@@ -242,7 +242,7 @@ class HomeMediaCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.9),
+        color: color.withValues(alpha: 0.9),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(

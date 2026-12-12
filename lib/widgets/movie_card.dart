@@ -1,5 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'settings_widgets.dart'; // Reuse AppColors
 
 class MovieCard extends StatelessWidget {
@@ -29,7 +29,7 @@ class MovieCard extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(12),
                 boxShadow: [
-                  BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 8, offset: const Offset(0, 4)),
+                  BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 8, offset: const Offset(0, 4)),
                 ],
               ),
               clipBehavior: Clip.antiAlias,
@@ -92,7 +92,7 @@ class _FallbackPoster extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(Icons.movie_creation_outlined, color: AppColors.textSub.withOpacity(0.3), size: 48),
+          Icon(Icons.movie_creation_outlined, color: AppColors.textSub.withValues(alpha: 0.3), size: 48),
         ],
       ),
     );

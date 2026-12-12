@@ -1,7 +1,8 @@
 /// lib/providers/playback_provider.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import '../models/media_item.dart';
-import '../models/user_profile.dart'; // Ensure import
+// Ensure import
 import 'library_provider.dart';
 import 'profile_provider.dart';
 

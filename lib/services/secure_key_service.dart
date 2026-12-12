@@ -1,9 +1,8 @@
 /// lib/services/secure_key_service.dart
 /// Secure storage service for API keys and sensitive credentials
+library;
 
 import 'dart:convert';
-import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -249,14 +248,14 @@ class SecureKeyService {
   static Future<String> _getEncryptionKey() async {
     try {
       // Combine multiple entropy sources for a unique key per installation
-      final secureStorage = FlutterSecureStorage();
+      final secureStorage = const FlutterSecureStorage();
       String? deviceKey = await secureStorage.read(key: 'device_encryption_key');
       
       if (deviceKey == null) {
         // Generate new key from multiple entropy sources
         final timestamp = DateTime.now().millisecondsSinceEpoch.toString();
         final random = DateTime.now().microsecondsSinceEpoch.toString();
-        final entropy = 'FreakFlixSecure_${timestamp}_${random}';
+        final entropy = 'FreakFlixSecure_${timestamp}_$random';
         
         deviceKey = sha256.convert(utf8.encode(entropy)).toString();
         await secureStorage.write(key: 'device_encryption_key', value: deviceKey);

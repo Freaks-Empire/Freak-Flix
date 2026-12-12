@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:go_router/go_router.dart';
 
@@ -56,7 +56,7 @@ class MainScreen extends StatelessWidget {
                     child: Material(
                       elevation: 4,
                       borderRadius: BorderRadius.circular(20),
-                      color: Colors.grey[900]?.withOpacity(0.95),
+                      color: Colors.grey[900]?.withValues(alpha: 0.95),
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                         child: Row(

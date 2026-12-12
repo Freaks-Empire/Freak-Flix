@@ -1,5 +1,6 @@
 /// lib/services/sftp_streaming_service.dart
 /// Service for streaming SFTP files by downloading to temp
+library;
 
 import 'dart:io';
 import 'package:flutter/foundation.dart';

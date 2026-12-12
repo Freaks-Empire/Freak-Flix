@@ -1,6 +1,7 @@
 /// test/security/directory_traversal_test.dart
 /// 
 /// Tests for directory traversal attack prevention
+library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freak_flix/utils/input_validation.dart';
 import '../helpers/security_test_helpers.dart';

@@ -2,13 +2,13 @@
 /// 
 /// Unified video player controls for all platforms
 /// Consolidates duplicate control implementations
+library;
 
 import 'dart:async';
-import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:media_kit/media_kit.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 /// Configuration for unified controls
@@ -102,7 +102,9 @@ class _UnifiedVideoControlsState extends State<UnifiedVideoControls> {
   void _checkSkipIntroVisibility(Duration position) {
     if (!widget.config.showSkipIntroButton || 
         widget.config.skipIntroPosition == null || 
-        widget.config.skipIntroEnd == null) return;
+        widget.config.skipIntroEnd == null) {
+      return;
+    }
 
     final shouldShow = position.inSeconds >= widget.config.skipIntroPosition! &&
                      position.inSeconds <= widget.config.skipIntroEnd!;
@@ -320,10 +322,10 @@ class _UnifiedVideoControlsState extends State<UnifiedVideoControls> {
                   : 0.0;
 
               return SliderTheme(
-                data: SliderThemeData(
+                data: const SliderThemeData(
                   trackHeight: 2,
-                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 0),
-                  overlayShape: const RoundSliderOverlayShape(overlayRadius: 10),
+                  thumbShape: RoundSliderThumbShape(enabledThumbRadius: 0),
+                  overlayShape: RoundSliderOverlayShape(overlayRadius: 10),
                   activeTrackColor: _netflixRed,
                   inactiveTrackColor: Colors.white24,
                   thumbColor: _netflixRed,
@@ -421,7 +423,7 @@ class _UnifiedVideoControlsState extends State<UnifiedVideoControls> {
         icon: const Icon(LucideIcons.skipForward),
         label: Text(widget.config.skipIntroText ?? 'Skip Intro'),
         style: FilledButton.styleFrom(
-          backgroundColor: Colors.white.withOpacity(0.9),
+          backgroundColor: Colors.white.withValues(alpha: 0.9),
           foregroundColor: Colors.black,
         ),
       ).animate().fadeIn().slideX(begin: 0.2, end: 0),

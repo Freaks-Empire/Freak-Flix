@@ -2,6 +2,7 @@
 /// 
 /// Simple video validation utilities
 /// Basic codec and format checking for video files
+library;
 
 import '../utils/secure_logger.dart';
 

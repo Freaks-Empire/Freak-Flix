@@ -1,8 +1,9 @@
 /// lib/widgets/settings/remote_connection_dialog.dart
 /// Dialog for adding SFTP/FTP/WebDAV connections
+library;
 
-import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../services/remote_storage_service.dart';
@@ -242,25 +243,25 @@ class _RemoteConnectionDialogState extends State<RemoteConnectionDialog> {
             const Text('Security Warning'),
           ],
         ),
-        content: Column(
+        content: const Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'FTP connections are not secure:',
               style: TextStyle(fontWeight: FontWeight.bold),
             ),
-            const SizedBox(height: 8),
-            const Text('• Credentials are transmitted in plaintext'),
-            const Text('• Data is not encrypted during transfer'),
-            const Text('• Vulnerable to network interception'),
-            const SizedBox(height: 12),
-            const Text(
+            SizedBox(height: 8),
+            Text('• Credentials are transmitted in plaintext'),
+            Text('• Data is not encrypted during transfer'),
+            Text('• Vulnerable to network interception'),
+            SizedBox(height: 12),
+            Text(
               'Consider using SFTP or WebDAV for secure connections instead.',
               style: TextStyle(color: Colors.green),
             ),
-            const SizedBox(height: 8),
-            const Text('Do you want to continue with this insecure connection?'),
+            SizedBox(height: 8),
+            Text('Do you want to continue with this insecure connection?'),
           ],
         ),
         actions: [
@@ -302,7 +303,7 @@ class _RemoteConnectionDialogState extends State<RemoteConnectionDialog> {
                     Container(
                       padding: const EdgeInsets.all(10),
                       decoration: BoxDecoration(
-                        color: _protocolColor.withOpacity(0.15),
+                        color: _protocolColor.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(_protocolIcon, size: 24, color: _protocolColor),
@@ -417,9 +418,9 @@ class _RemoteConnectionDialogState extends State<RemoteConnectionDialog> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.amber.withOpacity(0.1),
+                      color: Colors.amber.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.amber.withOpacity(0.3)),
+                      border: Border.all(color: Colors.amber.withValues(alpha: 0.3)),
                     ),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -467,10 +468,10 @@ class _RemoteConnectionDialogState extends State<RemoteConnectionDialog> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: (_testSuccess ? Colors.green : Colors.red).withOpacity(0.1),
+                      color: (_testSuccess ? Colors.green : Colors.red).withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: (_testSuccess ? Colors.green : Colors.red).withOpacity(0.3),
+                        color: (_testSuccess ? Colors.green : Colors.red).withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -558,7 +559,7 @@ class _RemoteConnectionDialogState extends State<RemoteConnectionDialog> {
         labelText: label,
         hintText: hint,
         labelStyle: const TextStyle(color: AppColors.textSub, fontSize: 13),
-        hintStyle: TextStyle(color: AppColors.textSub.withOpacity(0.5), fontSize: 14),
+        hintStyle: TextStyle(color: AppColors.textSub.withValues(alpha: 0.5), fontSize: 14),
         prefixIcon: Icon(icon, size: 18, color: AppColors.textSub),
         suffixIcon: suffix,
         filled: true,

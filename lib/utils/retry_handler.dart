@@ -2,6 +2,7 @@
 /// 
 /// Retry mechanisms for video player operations
 /// Provides exponential backoff and configurable retry strategies
+library;
 
 import 'dart:async';
 import 'dart:io';

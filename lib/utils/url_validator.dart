@@ -2,6 +2,7 @@
 /// 
 /// Secure URL validation utilities to prevent SSRF attacks
 /// and ensure only safe video URLs are processed
+library;
 
 import '../utils/input_validation.dart';
 

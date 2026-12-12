@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../../providers/profile_provider.dart';
 import '../../providers/library_provider.dart';
@@ -105,7 +105,7 @@ class SettingsProfileSection extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AppColors.accent.withOpacity(0.1),
+              color: AppColors.accent.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
@@ -127,7 +127,7 @@ class SettingsProfileSection extends StatelessWidget {
           Text(
             'Please select a profile to continue',
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.7),
+              color: AppColors.textSub.withValues(alpha: 0.7),
               fontSize: 14,
             ),
           ),
@@ -144,13 +144,13 @@ class SettingsProfileSection extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            activeProfile.color.withOpacity(0.2),
+            activeProfile.color.withValues(alpha: 0.2),
             AppColors.surface,
           ],
         ),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: activeProfile.color.withOpacity(0.3),
+          color: activeProfile.color.withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -164,12 +164,12 @@ class SettingsProfileSection extends StatelessWidget {
               gradient: LinearGradient(
                 colors: [
                   activeProfile.color,
-                  activeProfile.color.withOpacity(0.6),
+                  activeProfile.color.withValues(alpha: 0.6),
                 ],
               ),
               boxShadow: [
                 BoxShadow(
-                  color: activeProfile.color.withOpacity(0.4),
+                  color: activeProfile.color.withValues(alpha: 0.4),
                   blurRadius: 20,
                   offset: const Offset(0, 4),
                 ),
@@ -224,7 +224,7 @@ class SettingsProfileSection extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF22C55E).withOpacity(0.2),
+                    color: const Color(0xFF22C55E).withValues(alpha: 0.2),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
@@ -265,7 +265,7 @@ class SettingsProfileSection extends StatelessWidget {
             icon: Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AppColors.border.withOpacity(0.5),
+                color: AppColors.border.withValues(alpha: 0.5),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: const Icon(
@@ -343,7 +343,7 @@ class SettingsProfileSection extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFFF97316).withOpacity(0.2),
+                  color: const Color(0xFFF97316).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Icon(
@@ -440,7 +440,7 @@ class SettingsProfileSection extends StatelessWidget {
                     Text(
                       subtitle,
                       style: TextStyle(
-                        color: AppColors.textSub.withOpacity(0.7),
+                        color: AppColors.textSub.withValues(alpha: 0.7),
                         fontSize: 12,
                       ),
                     ),
@@ -449,7 +449,7 @@ class SettingsProfileSection extends StatelessWidget {
               ),
               Icon(
                 LucideIcons.chevronRight,
-                color: AppColors.textSub.withOpacity(0.5),
+                color: AppColors.textSub.withValues(alpha: 0.5),
                 size: 18,
               ),
             ],
@@ -477,7 +477,7 @@ class SettingsProfileSection extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF22C55E).withOpacity(0.2),
+                  color: const Color(0xFF22C55E).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Icon(
@@ -500,7 +500,7 @@ class SettingsProfileSection extends StatelessWidget {
               Text(
                 '${historyItems.length} items',
                 style: TextStyle(
-                  color: AppColors.textSub.withOpacity(0.6),
+                  color: AppColors.textSub.withValues(alpha: 0.6),
                   fontSize: 12,
                 ),
               ),
@@ -515,14 +515,14 @@ class SettingsProfileSection extends StatelessWidget {
                   children: [
                     Icon(
                       Icons.movie_filter_outlined,
-                      color: AppColors.textSub.withOpacity(0.3),
+                      color: AppColors.textSub.withValues(alpha: 0.3),
                       size: 40,
                     ),
                     const SizedBox(height: 12),
                     Text(
                       'No completed items yet',
                       style: TextStyle(
-                        color: AppColors.textSub.withOpacity(0.6),
+                        color: AppColors.textSub.withValues(alpha: 0.6),
                         fontSize: 14,
                       ),
                     ),
@@ -549,7 +549,7 @@ class SettingsProfileSection extends StatelessWidget {
               child: Text(
                 '+ ${historyItems.length - 20} more',
                 style: TextStyle(
-                  color: AppColors.textSub.withOpacity(0.6),
+                  color: AppColors.textSub.withValues(alpha: 0.6),
                   fontSize: 12,
                 ),
               ),
@@ -589,7 +589,7 @@ class SettingsProfileSection extends StatelessWidget {
                       ? Center(
                           child: Icon(
                             LucideIcons.film,
-                            color: AppColors.textSub.withOpacity(0.3),
+                            color: AppColors.textSub.withValues(alpha: 0.3),
                             size: 32,
                           ),
                         )
@@ -655,7 +655,7 @@ class SettingsProfileSection extends StatelessWidget {
         content: Text(
           'This will reset all your watch progress and history for this profile. This action cannot be undone.',
           style: TextStyle(
-            color: AppColors.textSub.withOpacity(0.8),
+            color: AppColors.textSub.withValues(alpha: 0.8),
             fontSize: 14,
           ),
         ),

@@ -1,4 +1,5 @@
 /// lib/utils/platform/platform_stub.dart
+library;
 
 abstract class Platform {
   static const bool isWindows = false;

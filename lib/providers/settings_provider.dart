@@ -1,6 +1,7 @@
 /// lib/providers/settings_provider.dart
+library;
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/persistence_service.dart';
 import '../models/stash_endpoint.dart';

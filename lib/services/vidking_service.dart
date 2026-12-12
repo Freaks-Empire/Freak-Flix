@@ -1,5 +1,6 @@
 /// lib/services/vidking_service.dart
 /// Service for generating Vidking Player embed URLs for remote streaming.
+library;
 
 /// Configuration options for Vidking Player embeds.
 class VidkingConfig {

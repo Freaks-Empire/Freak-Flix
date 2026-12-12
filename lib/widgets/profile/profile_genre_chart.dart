@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../settings_widgets.dart';
 
 /// A horizontal bar chart showing top genres
@@ -41,7 +41,7 @@ class ProfileGenreChart extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF8B5CF6).withOpacity(0.2),
+                  color: const Color(0xFF8B5CF6).withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 child: const Icon(
@@ -113,12 +113,12 @@ class ProfileGenreChart extends StatelessWidget {
                         width: MediaQuery.of(context).size.width * 0.4 * percentage,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [color, color.withOpacity(0.7)],
+                            colors: [color, color.withValues(alpha: 0.7)],
                           ),
                           borderRadius: BorderRadius.circular(4),
                           boxShadow: [
                             BoxShadow(
-                              color: color.withOpacity(0.4),
+                              color: color.withValues(alpha: 0.4),
                               blurRadius: 6,
                               offset: const Offset(0, 2),
                             ),
@@ -148,14 +148,14 @@ class ProfileGenreChart extends StatelessWidget {
         children: [
           Icon(
             Icons.pie_chart_rounded,
-            color: AppColors.textSub.withOpacity(0.3),
+            color: AppColors.textSub.withValues(alpha: 0.3),
             size: 48,
           ),
           const SizedBox(height: 12),
           Text(
             'No genre data yet',
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.6),
+              color: AppColors.textSub.withValues(alpha: 0.6),
               fontSize: 14,
             ),
           ),
@@ -163,7 +163,7 @@ class ProfileGenreChart extends StatelessWidget {
           Text(
             'Watch content to see your preferences',
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.4),
+              color: AppColors.textSub.withValues(alpha: 0.4),
               fontSize: 12,
             ),
           ),

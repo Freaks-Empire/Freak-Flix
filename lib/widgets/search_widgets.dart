@@ -1,11 +1,9 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
-import 'package:provider/provider.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'settings_widgets.dart'; // For AppColors
 import '../models/tmdb_item.dart';
 import '../models/media_item.dart';
-import '../services/tmdb_service.dart';
 import 'discover_card.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
@@ -24,7 +22,7 @@ class SearchHeaderDelegate extends SliverPersistentHeaderDelegate {
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
         child: Container(
-          color: AppColors.bg.withOpacity(0.7), // Transparent for glass effect
+          color: AppColors.bg.withValues(alpha: 0.7), // Transparent for glass effect
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
           alignment: Alignment.center,
           child: TextField(
@@ -34,10 +32,10 @@ class SearchHeaderDelegate extends SliverPersistentHeaderDelegate {
             cursorColor: AppColors.accent,
             decoration: InputDecoration(
               filled: true,
-              fillColor: Colors.white.withOpacity(0.1), // Glassy fill
+              fillColor: Colors.white.withValues(alpha: 0.1), // Glassy fill
               hintText: 'Search movies, shows, anime...',
-              hintStyle: TextStyle(color: Colors.white.withOpacity(0.5)),
-              prefixIcon: Icon(LucideIcons.search, color: Colors.white.withOpacity(0.5), size: 20),
+              hintStyle: TextStyle(color: Colors.white.withValues(alpha: 0.5)),
+              prefixIcon: Icon(LucideIcons.search, color: Colors.white.withValues(alpha: 0.5), size: 20),
               suffixIcon: controller.text.isNotEmpty 
                 ? IconButton(icon: const Icon(Icons.close, color: Colors.white70), onPressed: onClear)
                 : null,
@@ -62,7 +60,7 @@ class SearchHeaderDelegate extends SliverPersistentHeaderDelegate {
 // 2. GENRE CAROUSEL (The "Chips" turned into Cards)
 class GenreCloud extends StatelessWidget {
   final Function(String) onGenreSelected;
-  const GenreCloud({Key? key, required this.onGenreSelected}) : super(key: key);
+  const GenreCloud({super.key, required this.onGenreSelected});
 
   final List<Map<String, dynamic>> _genres = const [
     {"name": "Action", "colors": [Color(0xFF8E2DE2), Color(0xFF4A00E0)]},
@@ -100,7 +98,7 @@ class GenreCloud extends StatelessWidget {
                   end: Alignment.bottomRight,
                 ),
                 boxShadow: [
-                  BoxShadow(color: (g['colors'][0] as Color).withOpacity(0.3), blurRadius: 8, offset: const Offset(0, 4))
+                  BoxShadow(color: (g['colors'][0] as Color).withValues(alpha: 0.3), blurRadius: 8, offset: const Offset(0, 4))
                 ],
               ),
               alignment: Alignment.center,
@@ -126,7 +124,7 @@ class RecentSearchTile extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onDelete;
 
-  const RecentSearchTile({Key? key, required this.text, required this.onTap, required this.onDelete}) : super(key: key);
+  const RecentSearchTile({super.key, required this.text, required this.onTap, required this.onDelete});
 
   @override
   Widget build(BuildContext context) {
@@ -159,7 +157,7 @@ class SectionHeader extends StatelessWidget {
   final String title;
   final String? action;
   final VoidCallback? onAction;
-  const SectionHeader({Key? key, required this.title, this.action, this.onAction}) : super(key: key);
+  const SectionHeader({super.key, required this.title, this.action, this.onAction});
 
   @override
   Widget build(BuildContext context) {
@@ -186,10 +184,10 @@ class ContentRow extends StatelessWidget {
   final bool isPortrait; // For Adult/Scenes vs Movies
   
   const ContentRow({
-    Key? key, 
+    super.key, 
     required this.future, 
     this.isPortrait = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -258,10 +256,10 @@ class CachedContentRow extends StatelessWidget {
   final bool isPortrait;
   
   const CachedContentRow({
-    Key? key, 
+    super.key, 
     required this.items, 
     this.isPortrait = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -313,7 +311,7 @@ class CachedContentRow extends StatelessWidget {
 // 6. SEARCH RESULTS GRID
 class SearchResultsGrid extends StatelessWidget {
   final List<TmdbItem> results;
-  const SearchResultsGrid({Key? key, required this.results}) : super(key: key);
+  const SearchResultsGrid({super.key, required this.results});
 
   @override
   Widget build(BuildContext context) {

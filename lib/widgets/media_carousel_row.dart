@@ -1,5 +1,6 @@
 /// lib/widgets/media_carousel_row.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import '../models/media_item.dart';
 import 'media_card.dart';
 import 'section_header.dart';

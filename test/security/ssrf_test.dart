@@ -1,6 +1,7 @@
 /// test/security/ssrf_test.dart
 /// 
 /// Tests for Server-Side Request Forgery (SSRF) protection
+library;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:freak_flix/utils/input_validation.dart';
 import '../helpers/security_test_helpers.dart';

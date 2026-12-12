@@ -1,5 +1,6 @@
 /// lib/utils/logger.dart
 /// Production-safe logging utility
+library;
 
 import 'package:flutter/foundation.dart';
 import 'input_validation.dart';

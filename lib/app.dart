@@ -1,26 +1,16 @@
 /// lib/app.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import 'dart:ui'; // Required for PointerDeviceKind
 import 'package:provider/provider.dart';
 import 'providers/settings_provider.dart';
-import 'providers/library_provider.dart';
 import 'providers/profile_provider.dart'; // Import
-import 'screens/profile_selection_screen.dart'; // Import
-import 'screens/setup_screen.dart';
+// Import
 
-import 'screens/discover_screen.dart';
-import 'screens/settings_screen.dart';
 
-import 'screens/search_screen.dart';
-import 'widgets/navigation_dock.dart';
-import 'services/tmdb_discover_service.dart';
 
-import 'screens/movies_screen.dart';
-import 'screens/tv_screen.dart';
-import 'screens/anime_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'router.dart';
-import 'screens/adult_screen.dart';
 
 class FreakFlixApp extends StatefulWidget {
   const FreakFlixApp({super.key});

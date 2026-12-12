@@ -1,4 +1,5 @@
 /// lib/services/metadata_service.dart
+library;
 // ignore_for_file: avoid_print
 
 import 'package:flutter/foundation.dart';

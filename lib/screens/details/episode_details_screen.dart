@@ -1,5 +1,6 @@
 /// lib/screens/details/episode_details_screen.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 import '../../models/tmdb_episode.dart';
 import '../../models/media_item.dart';
 import '../../widgets/safe_network_image.dart';
@@ -44,8 +45,8 @@ class EpisodeDetailsScreen extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.3),
-                    Colors.black.withOpacity(0.8),
+                    Colors.black.withValues(alpha: 0.3),
+                    Colors.black.withValues(alpha: 0.8),
                     Colors.black,
                   ],
                   stops: const [0.0, 0.4, 0.9],
@@ -86,7 +87,7 @@ class EpisodeDetailsScreen extends StatelessWidget {
                       if (episode.airDate != null)
                         _MetaTag(text: episode.airDate!, icon: Icons.calendar_today),
                       const SizedBox(width: 16),
-                      _MetaTag(text: '${episode.voteAverage.toStringAsFixed(1)}', icon: Icons.star, color: Colors.amber),
+                      _MetaTag(text: episode.voteAverage.toStringAsFixed(1), icon: Icons.star, color: Colors.amber),
                     ],
                   ),
                   const SizedBox(height: 32),

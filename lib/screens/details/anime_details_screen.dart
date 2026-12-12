@@ -1,5 +1,5 @@
 import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/media_item.dart';
@@ -174,7 +174,7 @@ class _AnimeDetailsScreenState extends State<AnimeDetailsScreen> with SingleTick
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.4),
+                    Colors.black.withValues(alpha: 0.4),
                     Colors.transparent,
                     const Color(0xFF0B1622), // Fade to bg
                   ],
@@ -201,7 +201,7 @@ class _AnimeDetailsScreenState extends State<AnimeDetailsScreen> with SingleTick
                   flexibleSpace: ClipRect(
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                      child: Container(color: Colors.black.withOpacity(0.2)),
+                      child: Container(color: Colors.black.withValues(alpha: 0.2)),
                     ),
                   ),
                 ),
@@ -243,7 +243,7 @@ class _AnimeDetailsScreenState extends State<AnimeDetailsScreen> with SingleTick
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
-                      BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 20, offset: const Offset(0, 10))
+                      BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 20, offset: const Offset(0, 10))
                     ],
                   ),
                   clipBehavior: Clip.antiAlias,
@@ -396,7 +396,7 @@ class _AnimeDetailsScreenState extends State<AnimeDetailsScreen> with SingleTick
               width: 120, height: 180,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(8),
-                boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.5), blurRadius: 10)],
+                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.5), blurRadius: 10)],
               ),
               clipBehavior: Clip.antiAlias,
               child: _current.posterUrl != null 
@@ -769,7 +769,7 @@ class _AnimeDetailsScreenState extends State<AnimeDetailsScreen> with SingleTick
             
           // Hover Play Icon (Simulated active)
           Center(
-             child: Icon(Icons.play_circle_outline, color: Colors.white.withOpacity(0.8), size: 48),
+             child: Icon(Icons.play_circle_outline, color: Colors.white.withValues(alpha: 0.8), size: 48),
           ),
         ],
       ),

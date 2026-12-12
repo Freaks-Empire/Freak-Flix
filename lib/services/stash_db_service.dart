@@ -1,4 +1,5 @@
 /// lib/services/stash_db_service.dart
+library;
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
@@ -988,16 +989,18 @@ class StashDbService {
     int? durationSeconds;
     if (scene['duration'] != null) {
        final d = scene['duration'];
-       if (d is num) durationSeconds = d.toInt();
-       else if (d is String) durationSeconds = int.tryParse(d);
+       if (d is num) {
+         durationSeconds = d.toInt();
+       } else if (d is String) durationSeconds = int.tryParse(d);
     }
     if (durationSeconds == null || durationSeconds == 0) {
        final files = scene['files'] as List?;
        if (files != null && files.isNotEmpty) {
           final f = files.first;
           final d = f['duration'];
-          if (d is num) durationSeconds = d.toInt();
-          else if (d is String) durationSeconds = int.tryParse(d);
+          if (d is num) {
+            durationSeconds = d.toInt();
+          } else if (d is String) durationSeconds = int.tryParse(d);
        }
     }
 

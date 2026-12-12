@@ -1,6 +1,7 @@
 /// lib/providers/profile_provider.dart
+library;
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:uuid/uuid.dart';
 import '../models/user_profile.dart';
 import '../services/persistence_service.dart';

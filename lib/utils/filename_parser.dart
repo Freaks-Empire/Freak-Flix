@@ -223,7 +223,7 @@ class FilenameParser {
        final dStr = dateMatchLong.group(1)!.replaceAll('.', '-');
        date = DateTime.tryParse(dStr);
        withoutTags = withoutTags.replaceFirst(dateMatchLong.group(0)!, ' ');
-       if (year == null && date != null) year = date.year;
+       if (date != null) year = date.year;
     }
 
     // DD-MM-YY or DD.MM.YY (Risky, but requested)

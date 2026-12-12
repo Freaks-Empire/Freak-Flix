@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../settings_widgets.dart';
 
 /// A glassmorphic stat card for the profile dashboard
@@ -27,18 +27,18 @@ class ProfileStatCard extends StatelessWidget {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [
-            accent.withOpacity(0.15),
+            accent.withValues(alpha: 0.15),
             AppColors.surface,
           ],
         ),
         borderRadius: BorderRadius.circular(16),
         border: Border.all(
-          color: accent.withOpacity(0.3),
+          color: accent.withValues(alpha: 0.3),
           width: 1,
         ),
         boxShadow: [
           BoxShadow(
-            color: accent.withOpacity(0.1),
+            color: accent.withValues(alpha: 0.1),
             blurRadius: 20,
             offset: const Offset(0, 4),
           ),
@@ -51,7 +51,7 @@ class ProfileStatCard extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: accent.withOpacity(0.2),
+              color: accent.withValues(alpha: 0.2),
               borderRadius: BorderRadius.circular(8),
             ),
             child: Icon(
@@ -74,7 +74,7 @@ class ProfileStatCard extends StatelessWidget {
           Text(
             label,
             style: TextStyle(
-              color: AppColors.textSub.withOpacity(0.8),
+              color: AppColors.textSub.withValues(alpha: 0.8),
               fontSize: 12,
               fontWeight: FontWeight.w500,
             ),

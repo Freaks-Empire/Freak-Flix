@@ -1,8 +1,8 @@
 /// lib/screens/remote_player_screen.dart
 /// Remote streaming player using Vidking embed.
+library;
 
-import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../models/media_item.dart';
 import '../services/vidking_service.dart';

@@ -1,5 +1,6 @@
 /// lib/widgets/segmented_pill_bar.dart
-import 'package:flutter/material.dart';
+library;
+import 'package:material_ui/material_ui.dart';
 
 class SegmentedPillItem {
   final String label;
@@ -34,7 +35,7 @@ class SegmentedPillBar extends StatelessWidget {
           height: 40,
           padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
-            color: bg.withOpacity(0.6),
+            color: bg.withValues(alpha: 0.6),
             borderRadius: BorderRadius.circular(999),
           ),
           child: Stack(
@@ -52,7 +53,7 @@ class SegmentedPillBar extends StatelessWidget {
                     borderRadius: BorderRadius.circular(999),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.3),
+                        color: Colors.black.withValues(alpha: 0.3),
                         blurRadius: 8,
                         offset: const Offset(0, 2),
                       ),
@@ -66,9 +67,9 @@ class SegmentedPillBar extends StatelessWidget {
                   final isSelected = index == selectedIndex;
 
                   final iconColor =
-                      isSelected ? Colors.white : Colors.white.withOpacity(0.8);
+                      isSelected ? Colors.white : Colors.white.withValues(alpha: 0.8);
                   final textColor =
-                      isSelected ? Colors.white : Colors.white.withOpacity(0.85);
+                      isSelected ? Colors.white : Colors.white.withValues(alpha: 0.85);
 
                   return Expanded(
                     child: InkWell(
