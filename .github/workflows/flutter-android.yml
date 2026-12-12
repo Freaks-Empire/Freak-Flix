@@ -54,6 +54,7 @@ jobs:
 
           def redirect = { org.gradle.api.artifacts.dsl.RepositoryHandler repos ->
             repos.all { repo ->
+              if (!(repo instanceof org.gradle.api.artifacts.repositories.MavenArtifactRepository)) return
               def url = repo.url?.toString() ?: ''
               if (url.startsWith(CENTRAL) || url.startsWith(PORTAL)) {
                 repo.url = java.net.URI.create(MIRROR)
@@ -64,10 +65,6 @@ jobs:
           allprojects {
             buildscript { redirect(buildscript.repositories) }
             redirect(repositories)
-          }
-
-          gradle.settingsEvaluated { settings ->
-            redirect(settings.pluginManagement.repositories)
           }
           EOF
 
