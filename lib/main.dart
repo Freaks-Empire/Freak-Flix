@@ -59,7 +59,7 @@ void main() async {
         );
 
         // 2. Set up Crashlytics (Mobile only usually)
-        if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
+        if (!kIsWeb && Platform.isAndroid) {
           FlutterError.onError = (errorDetails) {
             AppLogger.e('Caught Flutter Error: ${errorDetails.exception}', error: errorDetails.exception, stackTrace: errorDetails.stack, tag: 'Main');
             try {

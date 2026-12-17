@@ -20,7 +20,7 @@ class _TrailerPlayerState extends State<TrailerPlayer> {
   @override
   void initState() {
     super.initState();
-    if (!kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS)) {
+    if (!kIsWeb && (Platform.isWindows || Platform.isLinux)) {
       _isDesktop = true;
     } else {
       _controller = YoutubePlayerController.fromVideoId(
