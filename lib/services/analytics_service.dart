@@ -8,7 +8,7 @@ class AnalyticsService {
 
   AnalyticsService() {
     // Only use Firebase Analytics on supported platforms where Firebase is initialized
-    if (kIsWeb || Platform.isAndroid || Platform.isIOS) {
+    if (kIsWeb || Platform.isAndroid) {
       try {
         _analytics = FirebaseAnalytics.instance;
       } catch (e) {

@@ -53,11 +53,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               
               leading: Padding(
                 padding: const EdgeInsets.only(bottom: 20, top: 20),
-                child: IconButton(
-                  icon: const Icon(LucideIcons.arrowLeft, color: AppColors.textMain),
-                  onPressed: () => context.go('/discover'),
+                child: Tooltip(
+                  message: 'Back',
+                  child: IconButton(
+                    icon: const Icon(LucideIcons.arrowLeft, color: AppColors.textMain),
+                    onPressed: () => context.go('/discover'),
+                  ),
                 ),
               ),
+              trailing: const SizedBox.shrink(),
+              minWidth: 96,
+              groupAlignment: -1,
               
               destinations: const [
                 NavigationRailDestination(icon: Icon(LucideIcons.user), label: Text('Profile')),
@@ -73,49 +79,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
             // MAIN CONTENT AREA
             Expanded(
-              child: Column(
-                children: [
-                  // Global Status Bar (Activity)
-                  const Padding(
-                    padding: EdgeInsets.fromLTRB(24, 24, 24, 0),
-                    child: ActivityCommandCenter(),
-                  ),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(32, 96, 32, 32), // 96 = Navigation Dock clearance
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 900),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // Global Status Bar (Activity)
+                        const ActivityCommandCenter(),
 
-                  Expanded(
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.only(
-                        left: 32, 
-                        right: 32, 
-                        bottom: 32,
-                        top: 100, // Safe Area for Navigation Dock
-                      ),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 900),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            // Header
-                            Text(
-                              _getTitleForIndex(_selectedIndex),
-                              style: const TextStyle(color: AppColors.textMain, fontSize: 32, fontWeight: FontWeight.bold),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(
-                              _getSubtitleForIndex(_selectedIndex),
-                              style: const TextStyle(color: AppColors.textSub, fontSize: 16),
-                            ),
-                            const SizedBox(height: 30),
-                            
-                            // The Content
-                            _buildContentForIndex(_selectedIndex),
-                            
-                            const SizedBox(height: 64),
-                          ],
+                        // Header
+                        Text(
+                          _getTitleForIndex(_selectedIndex),
+                          style: const TextStyle(color: AppColors.textMain, fontSize: 32, fontWeight: FontWeight.bold),
                         ),
-                      ),
+                        const SizedBox(height: 8),
+                        Text(
+                          _getSubtitleForIndex(_selectedIndex),
+                          style: const TextStyle(color: AppColors.textSub, fontSize: 16),
+                        ),
+                        const SizedBox(height: 30),
+
+                        // The Content
+                        _buildContentForIndex(_selectedIndex),
+
+                        const SizedBox(height: 64),
+                      ],
                     ),
                   ),
-                ],
+                ),
               ),
             ),
           ],

@@ -253,7 +253,7 @@ class LibraryProvider extends ChangeNotifier {
     currentScanSource = sourceLabel;
     currentScanItem = null;
 
-    if (Platform.isAndroid || Platform.isIOS) {
+    if (Platform.isAndroid) {
       WakelockPlus.enable();
       _requestNotificationPermission();
     }
@@ -298,7 +298,7 @@ class LibraryProvider extends ChangeNotifier {
     currentScanItem = null;
     scanningStatus = '';
 
-    if (Platform.isAndroid || Platform.isIOS) {
+    if (Platform.isAndroid) {
       WakelockPlus.disable();
     }
 
@@ -306,9 +306,7 @@ class LibraryProvider extends ChangeNotifier {
       FlutterForegroundTask.stopService();
     }
 
-    if (!Platform.isIOS) {
-      _showCompletionNotification();
-    }
+    _showCompletionNotification();
 
     notifyListeners();
   }
@@ -323,10 +321,6 @@ class LibraryProvider extends ChangeNotifier {
           .resolvePlatformSpecificImplementation<
               AndroidFlutterLocalNotificationsPlugin>()
           ?.requestNotificationsPermission();
-      await _notifications
-          .resolvePlatformSpecificImplementation<
-              MacOSFlutterLocalNotificationsPlugin>()
-          ?.requestPermissions(alert: true, badge: true, sound: true);
     }
   }
 
@@ -403,10 +397,7 @@ class LibraryProvider extends ChangeNotifier {
   }
 
   LibraryProvider(this.settings) {
-    if (!Platform.isIOS) {
-      // Only exclude iOS from this specific init if desired, but general init is safe
-      _initNotifications();
-    }
+    _initNotifications();
     if (Platform.isAndroid) {
       _initForegroundTask();
     }
@@ -420,18 +411,11 @@ class LibraryProvider extends ChangeNotifier {
   Future<void> _initNotifications() async {
     const androidSettings =
         AndroidInitializationSettings('@mipmap/ic_launcher');
-    const iosSettings = DarwinInitializationSettings(
-      requestSoundPermission: false,
-      requestBadgePermission: false,
-      requestAlertPermission: false,
-    );
     // Linux/Windows use default settings or specific if needed.
     // Windows requires no specific init settings class in basic usage, but we pass generic init.
     const initSettings = InitializationSettings(
       android: androidSettings,
-      iOS: iosSettings,
       linux: LinuxInitializationSettings(defaultActionName: 'Open'),
-      macOS: iosSettings, // Reusing darwin settings
       windows: WindowsInitializationSettings(
           appName: 'Freak-Flix',
           appUserModelId: 'com.freakflix.app',
@@ -864,7 +848,7 @@ class LibraryProvider extends ChangeNotifier {
     error = null;
     beginScan(sourceLabel: 'Local files');
     try {
-      if (Platform.isAndroid || Platform.isIOS) {
+      if (Platform.isAndroid) {
         final result = await FilePicker.platform.pickFiles(
           allowMultiple: true,
           type: FileType.custom,
