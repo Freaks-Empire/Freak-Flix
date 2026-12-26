@@ -38,7 +38,7 @@ class MonitoringService {
   }
 
   static void recordError(dynamic error, StackTrace? stack) {
-    if (Platform.isAndroid || Platform.isIOS) {
+    if (Platform.isAndroid) {
        try {
          NewrelicMobile.instance.recordError(error, stack);
        } catch (e) {
@@ -50,7 +50,7 @@ class MonitoringService {
   }
 
   static NavigatorObserver get navigationObserver {
-    if (Platform.isAndroid || Platform.isIOS) {
+    if (Platform.isAndroid) {
        return NewRelicNavigationObserver();
     }
     return NavigatorObserver();

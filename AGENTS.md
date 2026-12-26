@@ -8,6 +8,24 @@ Freak-Flix is a Flutter media library app with multi-storage backend support (Lo
 
 **Tech Stack:** Flutter 3.38.4 (Dart 3.10.3), Provider, Go Router, Firebase, Media Kit, MSIX packaging
 
+**Platforms:** Windows, Linux, Android, Web only. Apple targets (macOS/iOS) are not supported.
+
+**Platform support details:**
+- **Platform folders:** `windows/`, `linux/`, `android/`, `web/` exist; `ios/` and `macos/` were deliberately deleted (commit `3e8d37d`) and must not be regenerated.
+- **CI (`.github/workflows`):** Windows and Android only — `flutter-android.yml` (test + APK), `build-windows.yml` and `flutter-windows.yml` (test + release). No Linux/Web CI workflows exist.
+- **Platform utils** (`lib/utils/platform/platform_io.dart`, `platform_web.dart`, `platform_stub.dart`): expose `isWindows`, `isLinux`, `isAndroid`, `isWeb`, `pathSeparator` on the `Platform` class. No `isIOS`, no `isMacOS`; keep the three files in sync if you add a getter.
+- **Platform gates:**
+  - Firebase Crashlytics: `Platform.isAndroid` only (`lib/main.dart:63`)
+  - Firebase Analytics: `kIsWeb || Platform.isAndroid` (`lib/services/analytics_service.dart:12`)
+  - Mobile monitoring (New Relic): `Platform.isAndroid` only (`lib/services/monitoring/monitoring_mobile.dart:43,55`)
+  - Desktop detection: `Platform.isWindows || Platform.isLinux` (`lib/widgets/trailer_player.dart:24`)
+  - `lib/firebase_options.dart`: `TargetPlatform` switch covers android/windows/linux/web; other platforms throw `UnsupportedError`
+  - `lib/providers/library_provider.dart`: local notifications use Android/Firebase settings only (no Darwin/iOS settings)
+- **Keyed residual:** `library_provider.dart:438` still passes `IOSNotificationOptions` to `flutter_foreground_task` — it is a required plugin parameter (foreground task is Android-gated, so it is inert); `monitoring_mobile.dart:14` has a `YOUR_IOS_TOKEN_HERE` fallback string.
+- **Modals/web:** `web/index.html` carries no iOS meta tags (removed); `pubspec.lock` still lists `url_launcher_ios`/`url_launcher_macos` as transitive platform declarations of `url_launcher` — unavoidable while `url_launcher` is used.
+
+**Google Drive:** not supported. The placeholder UI was removed from `lib/widgets/settings/settings_library_section.dart`, and the `google_sign_in` / `googleapis` dependencies were removed from `pubspec.yaml`. Do not re-add Drive as a provider (the storage backend set is Local, OneDrive, SFTP, FTP, WebDAV).
+
 ## Build/Run/Test Commands
 
 ```bash
@@ -16,11 +34,13 @@ flutter pub get
 
 # Run locally
 flutter run -d windows      # Windows (primary dev platform)
+flutter run -d linux        # Linux
 flutter run -d chrome       # Web
 flutter run -d android      # Android
 
 # Build release
 flutter build windows --release
+flutter build linux --release
 flutter build web --release
 flutter build android --release
 
@@ -163,6 +183,10 @@ void main() {
 ```
 
 Security tests are in `test/security/` - use `SecurityTestHelpers` for assertions.
+
+### Platform Checks
+- Do not check `Platform.isMacOS` / `Platform.isIOS` — those targets don't exist; keep `platform_io`/`platform_web`/`platform_stub` utilities in sync.
+- Only target Windows, Linux, Android, and Web in `dart:io`-guarded code.
 
 ## Architecture
 
