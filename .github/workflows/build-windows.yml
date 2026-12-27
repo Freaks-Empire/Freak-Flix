@@ -91,7 +91,7 @@ jobs:
           $versionLine = (Get-Content pubspec.yaml | Select-String '^version:\s*([0-9]+\.[0-9]+\.[0-9]+)').Matches[0].Groups[1].Value
           $build = [int]$env:BUILD_NUMBER
           $repo = "${{ github.repository }}"
-          $tag = "build-$build"
+          $tag = "build-${{ github.sha }}"
           $zipFile = "freakflix-windows-$build.zip"
           $zipUrl = "https://github.com/$repo/releases/download/$tag/$zipFile"
           $payload = @{ version = $versionLine; build = $build; exeUrl = $zipUrl }
@@ -108,8 +108,8 @@ jobs:
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: build-${{ env.BUILD_NUMBER }}
-          name: Build ${{ env.BUILD_NUMBER }}
+          tag_name: build-${{ github.sha }}
+          name: Build ${{ github.sha }}
           files: |
             freakflix-windows-${{ env.BUILD_NUMBER }}.zip
           body: |
@@ -117,7 +117,7 @@ jobs:
 
             **Downloads:**
             - `freakflix-windows-${{ env.BUILD_NUMBER }}.zip` - Windows full portable package with all dependencies
-            - `freakflix-android-${{ env.BUILD_NUMBER }}.apk` - Android APK (uploaded by Android workflow)
+            - `freakflix-android-*.apk` - Android APK (Android 8.0+)
             
             Commit: ${{ github.sha }}
         env:

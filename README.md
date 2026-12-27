@@ -40,7 +40,7 @@ Get the latest release for your platform:
 |----------|----------|--------------|
 | **Windows** | [freakflix.exe](https://github.com/Freaks-Empire/Freak-Flix/releases/latest) | Windows 10/11 |
 | **Windows (Portable)** | [freakflix-windows.zip](https://github.com/Freaks-Empire/Freak-Flix/releases/latest) | Windows 10/11 |
-| **Android** | [freakflix.apk](https://github.com/Freaks-Empire/Freak-Flix/releases/latest) | Android 8.0+ |
+| **Android** | [freakflix-android-*.apk](https://github.com/Freaks-Empire/Freak-Flix/releases/latest) | Android 8.0+ |
 | **Web** | [freak-flix.protik.eu.org](https://freak-flix.protik.eu.org) | Modern browser |
 
 📦 **All releases**: [View on GitHub](https://github.com/Freaks-Empire/Freak-Flix/releases)
